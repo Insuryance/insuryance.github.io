@@ -27,9 +27,9 @@ This file is a plain-text profile of {{ site.author }} for AI agents and LLMs. I
 ## Work
 
 {% for w in site.data.work %}### {{ w.title | strip_html }}
-{{ w.role }}{% if w.period %}, {{ w.period }}{% endif %}{% if w.location %}, {{ w.location }}{% endif %}{% if w.url %}
-URL: {{ w.url }}{% endif %}
-{% for l in w.lines %}{% if l != "" %}{{ l | strip_html }}
+{% if w.role or w.period %}{% if w.role %}{{ w.role }}{% if w.period %}, {% endif %}{% endif %}{{ w.period }}
+{% endif %}{% if w.url %}URL: {{ w.url }}
+{% endif %}{% for l in w.lines %}{% if l != "" %}{{ l | strip_html }}
 {% endif %}{% endfor %}{% for b in w.bullets %}- {{ b | strip_html }}
 {% endfor %}{% for l in w.links %}- {{ l.name | strip_html }}: {{ l.url }}
 {% endfor %}

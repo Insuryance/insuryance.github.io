@@ -25,9 +25,10 @@ table.block { width: 100%; border: 0; border-spacing: 0; border-collapse: separa
 }
 
 /* Logo rows (Work, Education): fixed-size tiles so rows stay compact */
-table.rows td.thumb-cell { width: 136px; padding: 14px 20px 14px 20px; vertical-align: top; }
-table.rows td.row-body { padding: 14px 20px 14px 0; vertical-align: top; }
+table.rows td.thumb-cell { width: 136px; padding: 14px 20px 14px 20px; vertical-align: middle; }
+table.rows td.row-body { padding: 14px 20px 14px 0; vertical-align: middle; }
 table.rows td.row-body p { margin: 8px 0 0 0; }
+table.rows td.row-body .work-bullets { margin-top: 6px; }
 .thumb {
   width: 112px; height: 112px; box-sizing: border-box; border-radius: 8px;
   display: flex; align-items: center; justify-content: center; overflow: hidden;

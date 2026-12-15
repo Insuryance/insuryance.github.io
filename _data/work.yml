@@ -1,5 +1,5 @@
 # Work section, newest first.
-# Fields: title, url, role, period, location, logo (square-ish image), tile (text fallback),
+# Fields: title, url, role, period, logo (square-ish image), tile (text fallback),
 #         lines (short lines shown one per line), bullets, links
 - title: FinLead AI
   url: https://finlead.ai
@@ -14,15 +14,13 @@
 
 - title: Entrepreneurs First
   url: https://www.joinef.com
-  role: Entrepreneur in Residence
-  period: Oct 2025 – Dec 2025
-  location: San Francisco Bay Area
   logo: /images/logos/ef.webp
+  bullets:
+    - Entrepreneur in Residence, Oct 2025 – Dec 2025.
 
 - title: GreenbirdInsure Consultants
   role: Consultant
   period: May 2024 – Aug 2025
-  location: Remote
   tile: Greenbird Insure
   bullets:
     - Built insurance verticals from zero for fintechs, covering API integrations, compliance, agency licensing, PoSP networks and sales.
@@ -30,7 +28,6 @@
 
 - title: PhonePe
   url: https://www.phonepe.com/insurance/
-  role: Category Management, Insurance
   period: Jan 2023 – Feb 2024
   logo: /images/logos/phonepe.webp
   logo_wide: true
@@ -39,18 +36,15 @@
   bullets:
     - PhonePe became India's largest digital insurance broker.
     - 15% share of India's digital four-wheeler insurance market.
-    - Over 65% growth in digital two-wheeler insurance.
   links:
     - name: "PhonePe press: over 65% growth for two-wheeler digital insurance in India"
       url: https://www.phonepe.com/press/phonepe-drives-over-65-growth-for-two-wheeler-digital-insurance-in-india/
 
 - title: Bhabha Atomic Research Centre (BARC)
   url: https://www.barc.gov.in
-  role: Sponsored Scientist, INAE
-  period: Apr 2022 – Jun 2022
-  location: Trombay, Maharashtra
   logo: /images/logos/barc.webp
   bullets:
+    - Sponsored intern by INAE, India's apex engineering academy, which brings together leading engineers, engineer-scientists and technologists to advise on national technology policy and promote engineering excellence.
     - Mentored by Dr R. Balasubramaniam, Head of Precise Engineering, Nuclear Program, BARC.
     - Worked on nuclear robotics use cases and implemented guardrails around them.
     - Drafted policy and strategy to grow livelihoods, revenue and the agricultural ecosystem in the North Eastern states. The Government of Tripura took up the draft.
@@ -71,7 +65,6 @@
   url: https://www.iitk.ac.in
   role: Meta-Materials Researcher
   period: Dec 2021 – Apr 2022
-  location: Remote
   logo: /images/logos/iitkanpur.webp
   bullets:
     - CAD optimisation for metamaterial 3D-printing processes.
@@ -82,7 +75,6 @@
   url: https://www.iitj.ac.in
   role: Multibody Simulation Researcher
   period: Jan 2022 – Feb 2022
-  location: Remote
   logo: /images/logos/iitjodhpur.webp
   bullets:
     - Multibody dynamics of bionic arms and hexapod robots. Built complex solvers from scratch.
@@ -92,7 +84,6 @@
   url: https://www.araiindia.com
   role: Market Research Analyst
   period: Dec 2021 – Jan 2022
-  location: Pune
   logo: /images/logos/arai.webp
   logo_wide: true
   bullets:
