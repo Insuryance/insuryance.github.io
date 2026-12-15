@@ -8,7 +8,7 @@ sitemap: false
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>suryansham · zsh · 80×24</title>
+<title>insuryance · zsh · 80×24</title>
 <meta name="description" content="Suryansham Tiwari's site, as a macOS Terminal.">
 <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 <style>
@@ -207,7 +207,7 @@ sitemap: false
       </div>
       <div class="title-text">
         <svg class="folder" viewBox="0 0 14 12"><path fill="#6fa8ef" d="M0 2a1 1 0 0 1 1-1h4l1.4 1.4H13a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1z"/></svg>
-        <span id="title">suryansham · zsh · 80×24</span>
+        <span id="title">insuryance · zsh · 80×24</span>
       </div>
     </div>
     <div class="screen" id="screen" tabindex="0" aria-label="Terminal"></div>
@@ -251,7 +251,7 @@ sitemap: false
 (function () {
   "use strict";
   var S = window.SITE;
-  var USER = "suryansham", HOST = "Suryanshams-MacBook-Pro", HOME = "/Users/" + USER;
+  var USER = "insuryance", HOST = "Suryanshams-MacBook-Pro", HOME = "/Users/" + USER;
   var screen = document.getElementById("screen");
   var input = document.getElementById("hidden-input");
   var win = document.getElementById("win");
@@ -677,7 +677,7 @@ sitemap: false
     if (sub === "list" || sub === "ls") return '<div class="grid">' + pkgs.map(function (p) { return "<span>" + p + "</span>"; }).join("") + "</div>";
     if (sub === "doctor") return "Your system is ready to brew.";
     if (sub === "update") return "Already up-to-date.";
-    if (sub === "info") return a[1] === "suryansham" || a[1] === "surya" ? C.about() : c("dim", "==> ") + c("bold", esc(a[1] || "")) + "\nNot installed";
+    if (sub === "info") return ["suryansham", "surya", "insuryance"].indexOf(a[1]) > -1 ? C.about() : c("dim", "==> ") + c("bold", esc(a[1] || "")) + "\nNot installed";
     if (sub === "install") {
       var name = a[1] || "";
       if (!name) return "Error: Invalid usage: This command requires at least 1 formula or cask argument.";
