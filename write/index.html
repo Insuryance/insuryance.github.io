@@ -2,9 +2,38 @@
 layout: default
 title: Write a post
 sitemap: false
-robots: noindex
+robots: noindex, nofollow
 ---
+<style>#writer{display:none}</style>
+<script>
+/* Private page. Shows only with the owner's key: once via #key=... in the URL, then remembered in this browser.
+   This is a curtain, not a lock: publishing always needs the owner's GitHub sign-in. */
+(function () {
+  var HASH = "0eb9c30f8541a5c09b2d9e5b91781d9a0f419e1c60c5af4ab66aa81d1ee2ace3", STORE = "writer-key";
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  var m = location.hash.match(/key=([\w-]+)/), key = m ? m[1] : null;
+  if (!key) { try { key = localStorage.getItem(STORE); } catch (e) {} }
+  function deny() {
+    document.title = "Page not found";
+    document.addEventListener("DOMContentLoaded", function () {
+      var w = document.getElementById("writer"); if (w) w.remove();
+      var d = document.getElementById("denied"); if (d) d.style.display = "block";
+    });
+  }
+  if (!key || !window.crypto || !crypto.subtle) return deny();
+  sha(key).then(function (h) {
+    if (h !== HASH) return deny();
+    try { localStorage.setItem(STORE, key); } catch (e) {}
+    if (m) history.replaceState(null, "", location.pathname);
+    var show = function () { document.getElementById("writer").style.display = "block"; };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", show) : show();
+  });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<div id="denied" style="display:none;padding:60px 20px;text-align:center"><p class="name" style="padding-top:0">404</p><p class="muted">This page doesn't exist. <a href="/">Go home</a>.</p></div>
+<div id="writer">
 <table class="block"><tbody>
   <tr>
     <td style="padding:20px;width:100%;vertical-align:top">
@@ -14,6 +43,20 @@ robots: noindex
         <code>_posts/&lt;date&gt;-&lt;slug&gt;.md</code>. Click <em>Commit changes</em> and it's live in about a minute.
         Drafts autosave in this browser.
       </p>
+
+      <details class="guide">
+        <summary><strong>How to publish, step by step</strong></summary>
+        <ol>
+          <li><strong>Open this page from your bookmark.</strong> It only opens with your private link (or in a browser where you've used it before). Anyone else sees "404".</li>
+          <li><strong>Sign in to GitHub once.</strong> In this browser, be logged into github.com as Insuryance. GitHub is where the site lives, so publishing means saving a file there.</li>
+          <li><strong>Fill in the top boxes.</strong> Title. Date fills itself in. Tags are optional words like <code>insurance, ai</code>. Summary is one line shown on the blog list and in link previews.</li>
+          <li><strong>Write your post</strong> in the big box. <code>## Heading</code>, <code>**bold**</code>, <code>- bullet</code>, <code>[words](https://link.com)</code>. Click <em>Preview</em> to check. Drafts save themselves.</li>
+          <li><strong>Add a picture (optional).</strong> Click <em>upload to /images</em>, drag the picture in, press <em>Commit changes</em>. Then type <code>![short description](/images/picture-name.jpg)</code> where it should appear.</li>
+          <li><strong>Press Publish on GitHub.</strong> A GitHub tab opens with the post filled in. Press the green <em>Commit changes</em>, then <em>Commit changes</em> again in the pop-up.</li>
+          <li><strong>Wait a minute, then look.</strong> Refresh <a href="/blog/">/blog/</a>. The post also appears on the homepage, in the terminal and in the AI-readable profile.</li>
+          <li><strong>Fix or delete later.</strong> Click <em>Edit or delete posts on GitHub</em> at the bottom, open the post's file, use the pencil to edit or <em>⋯ → Delete file</em> to remove, then <em>Commit changes</em>.</li>
+        </ol>
+      </details>
 
       <div class="field">
         <label for="title">Title</label>
@@ -56,6 +99,7 @@ robots: noindex
     </td>
   </tr>
 </tbody></table>
+</div>
 
 <script>
 (function () {

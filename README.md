@@ -6,7 +6,7 @@ Built with Jekyll on GitHub Pages, in an academic, single-page style.
 
 ## Publishing a blog post
 
-**Easiest:** go to https://insuryance.github.io/write/, write the post, press **Publish on GitHub**, then **Commit changes**. It's live in about a minute.
+**Easiest:** open the private writing page from your bookmark, write the post, press **Publish on GitHub**, then **Commit changes**. It's live in about a minute. The page has the full step-by-step guide.
 
 **Or by hand:** add a file to `_posts/` named `YYYY-MM-DD-your-slug.md`:
 

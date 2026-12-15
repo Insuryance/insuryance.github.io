@@ -117,3 +117,9 @@ table.rows td.row-body .work-bullets { margin-top: 6px; }
 /* Work bullets */
 .work-bullets { margin: 8px 0 0 0; padding-left: 18px; }
 .work-bullets li { margin: 3px 0; line-height: 1.5; }
+
+/* Publishing guide on the write page */
+.guide { margin: 0 0 18px 0; padding: 10px 14px; border: 1px solid #eee; border-radius: 6px; background: #fafafa; }
+.guide summary { cursor: pointer; }
+.guide ol { margin: 10px 0 4px 0; padding-left: 20px; }
+.guide li { margin: 6px 0; line-height: 1.5; }

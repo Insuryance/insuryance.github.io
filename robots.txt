@@ -5,7 +5,6 @@ sitemap: false
 # Search engines and AI agents are welcome. A plain-text profile is at /llms.txt.
 User-agent: *
 Allow: /
-Disallow: /write/
 
 User-agent: GPTBot
 Allow: /
