@@ -1,12 +1,23 @@
-- role: Member
-  org: Insurance Institute of India
+- org: UNLEASH India Hackathon
+  url: https://unleash.org
+  role: Senior Evaluator and Judge
+  period: Jun 2022
+  note: Selection judge for the hackathon in Mysore, sponsored by the Government of Denmark.
+  logo: /images/logos/unleash.webp
+- org: Insurance Institute of India
+  url: https://www.insuranceinstituteofindia.com
+  role: Member
   period: 2025 – Present
-- role: Innovation and Business Mentor
-  org: UofTHacks IX, University of Toronto
+  logo: /images/logos/iii.webp
+- org: UofTHacks IX, University of Toronto
+  role: Innovation and Business Mentor
   period: Feb 2022
-- role: Innovation and Business Mentor
-  org: MHacks, University of Michigan
+  logo: /images/logos/uoft.webp
+- org: MHacks, University of Michigan
+  role: Innovation and Business Mentor
   period: Feb 2022
-- role: Innovation and Business Mentor
-  org: McHacks, McGill University
+  logo: /images/logos/umich.webp
+- org: McHacks, McGill University
+  role: Innovation and Business Mentor
   period: Jan 2022
+  logo: /images/logos/mcgill.webp

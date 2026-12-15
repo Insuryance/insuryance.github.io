@@ -1,21 +1,24 @@
-# Each entry renders as one row in the Work section (newest first).
-# Fields: title, org, url, role, period, location, tile, image (optional square image), description, bullets, links
+# Work section, newest first.
+# Fields: title, url, role, period, location, logo (square-ish image), tile (text fallback),
+#         lines (short lines shown one per line), bullets, links
 - title: FinLead AI
   url: https://finlead.ai
   role: Founder
   period: Jan 2026 – Present
-  tile: FinLead AI
-  description: >-
-    Foundational models &times; insurance. Backed by Entrepreneurs First (Reid Hoffman, Demis Hassabis),
-    Transpose (investor in Groq, SpaceX) and Plug and Play (investor in PayPal), among others.
+  logo: /images/logos/finlead.webp
+  logo_wide: true
+  lines:
+    - Foundational models × insurance = autonomy.
+    - Backed by Entrepreneurs First (Reid Hoffman, Demis Hassabis), Transpose (investor in Groq, SpaceX) and Plug and Play (investor in PayPal), among others.
 
 - title: Entrepreneurs First
   url: https://www.joinef.com
   role: Entrepreneur in Residence
   period: Oct 2025 – Dec 2025
   location: San Francisco Bay Area
-  tile: Entrepreneurs First
-  description: Insurance and health insurance.
+  logo: /images/logos/ef.webp
+  lines:
+    - Insurance and health insurance.
 
 - title: GreenbirdInsure Consultants
   role: Consultant
@@ -23,79 +26,84 @@
   location: Remote
   tile: GreenbirdInsure
   bullets:
-    - Helped fintechs start their insurance vertical from scratch &mdash; API integrations, compliance, agency and PoSPs through to sales and impact.
-    - Consulted US insurers such as Lemonade on new use cases.
-    - Worked on a parametric commission framework for India, partially adopted in IRDAI's recent consultation paper.
+    - Built insurance verticals from zero for fintechs, covering API integrations, compliance, agency licensing, PoSP networks and sales.
+    - Designed a parametric commission framework for India, parts of which IRDAI adopted in its recent consultation paper.
 
 - title: PhonePe
   url: https://www.phonepe.com/insurance/
   role: Category Management, Insurance
   period: Jan 2023 – Feb 2024
-  tile: PhonePe
-  description: Early bird, 0 &rarr; 10, with $2M of impact. Everything @Insurance.
+  logo: /images/logos/phonepe.webp
+  logo_wide: true
+  lines:
+    - Early bird. Took the category from 0 to 10, with $2M of impact.
   bullets:
-    - PhonePe emerged as the largest digital insurance broker in India.
-    - Holds 15% of India's digital four-wheeler insurance market.
-    - Drove over 65% growth in digital two-wheeler insurance in India.
-
-- title: UNLEASH
-  url: https://unleash.org
-  role: Senior Evaluator and Judge
-  period: Jun 2022
-  location: Mysore, India
-  tile: UNLEASH
-  description: Evaluator and selection judge for the UNLEASH India Hackathon, sponsored by the Government of Denmark.
+    - PhonePe became India's largest digital insurance broker.
+    - 15% share of India's digital four-wheeler insurance market.
+    - Over 65% growth in digital two-wheeler insurance.
 
 - title: Bhabha Atomic Research Centre (BARC)
+  url: https://www.barc.gov.in
   role: Sponsored Scientist, INAE
   period: Apr 2022 – Jun 2022
   location: Trombay, Maharashtra
-  tile: BARC
+  logo: /images/logos/barc.webp
   bullets:
     - Mentored by Dr R. Balasubramaniam, Head of Precise Engineering, Nuclear Program, BARC.
     - Worked on nuclear robotics use cases and implemented guardrails around them.
-    - Worked on societal-impact projects to improve revenue yield in Tripura, and drafted policy and strategy to grow livelihoods and the agricultural ecosystem in the North Eastern states &mdash; a draft taken up by the Government of Tripura.
+    - Drafted policy and strategy to grow livelihoods, revenue and the agricultural ecosystem in the North Eastern states. The Government of Tripura took up the draft.
   links:
-    - name: INAE Annual Report 2021&ndash;22
+    - name: INAE Annual Report 2021–22
       url: https://www.inae.in/wp-content/uploads/2023/03/INAE-Annual-Report-2021-22.pdf
 
-- title: Indian Institute of Technology, Mandi
+- title: IIT Mandi
+  url: https://www.iitmandi.ac.in
   role: Anubhav Fellow
   period: Jan 2022 – Apr 2022
-  tile: IIT Mandi
+  logo: /images/logos/iitmandi.webp
   bullets:
-    - Developed deep reinforcement learning models in a ball-balancing environment using Unity 3D.
-    - Worked with Prof. Varun Dutt; published in a Scopus-indexed journal.
+    - Built deep reinforcement learning models in a ball-balancing environment in Unity 3D.
+    - Worked with Prof. Varun Dutt. Published in a Scopus-indexed journal.
 
-- title: Indian Institute of Technology, Kanpur
+- title: IIT Kanpur
+  url: https://www.iitk.ac.in
   role: Meta-Materials Researcher
   period: Dec 2021 – Apr 2022
   location: Remote
-  tile: IIT Kanpur
+  logo: /images/logos/iitkanpur.webp
   bullets:
-    - CAD optimisation techniques for metamaterial 3D-printing processes.
-    - ANSYS and MATLAB simulations of stress&ndash;strain, multi-point failure and 3D-printing behaviour.
+    - CAD optimisation for metamaterial 3D-printing processes.
+    - ANSYS and MATLAB simulations of stress–strain, multi-point failure and 3D-printing behaviour.
     - Worked under Prof. Tanmoy Mukhopadhyay (University of Southampton, formerly IIT Kanpur).
 
-- title: Indian Institute of Technology, Jodhpur
+- title: IIT Jodhpur
+  url: https://www.iitj.ac.in
   role: Multibody Simulation Researcher
   period: Jan 2022 – Feb 2022
   location: Remote
-  tile: IIT Jodhpur
-  description: >-
-    Worked on the multibody dynamics of bionic products, building complex solvers from scratch.
-    <span class="badge">(Most innovative solution of the internship)</span>
+  logo: /images/logos/iitjodhpur.webp
+  bullets:
+    - Multibody dynamics of bionic products. Built complex solvers from scratch.
+    - Won the most innovative solution award of the internship.
 
 - title: Automotive Research Association of India (ARAI)
+  url: https://www.araiindia.com
   role: Market Research Analyst
   period: Dec 2021 – Jan 2022
   location: Pune
-  tile: ARAI
+  logo: /images/logos/arai.webp
+  logo_wide: true
   bullets:
-    - Implemented the Robot Operating System on manipulators (vehicle-component assembly robots).
-    - Improved edge-case handling by 250% and cut excess assembly-robot time.
-    - Learned vehicle testing from a regulator's point of view, and mechanisms that make EVs more efficient.
+    - Implemented the Robot Operating System (ROS) on manipulators for vehicle-component assembly robots.
+    - Improved edge-case handling by 250% and cut excess time on the assembly robots.
+    - Learned how vehicles work and are tested from a regulator's point of view, including mechanisms that make EVs more efficient.
 
 - title: Oil and Natural Gas Corporation (ONGC)
+  url: https://ongcindia.com
   role: Hardware Engineering
-  tile: ONGC
+  logo: /images/logos/ongc.webp
+  bullets:
+    - Worked on ONGC's drilling and rig robotics systems.
+    - Analysed, simulated and tested robotic drilling arms.
+    - Increased process efficiency by 10 bps.
+    - Designed a new model for shaker screen panels in the filtering process, raising production.

@@ -1,6 +1,6 @@
 # insuryance.github.io
 
-Personal site of Suryansham Tiwari — https://insuryance.github.io
+Personal site of Suryansham Tiwari: https://insuryance.github.io
 
 Built with Jekyll on GitHub Pages, in an academic, single-page style.
 
@@ -30,8 +30,9 @@ Images go in `/images`. To unpublish, delete the file (or add `published: false`
 ## Editing the home page
 
 - Intro text and links: `index.html`
-- Work, patents, awards, press: `_data/*.yml` (one entry per item; add `image: /images/x.jpg` to a work item for a thumbnail)
-- Profile photo: upload a square photo as `images/surya.jpg` (a monogram shows until then)
+- Intro (shared with the terminal's `about`): `_data/profile.yml`
+- Work, mentoring, patents, awards, education, press: `_data/*.yml` (one entry per item; `logo: /images/logos/x.webp` adds a logo)
+- Profile photo: `images/surya.jpg` (square)
 - Styles: `stylesheet.css`
 
 A macOS-style terminal version of the site lives at `/terminal/` (type `help`). It reads the same `_data` files and posts, so it stays in sync.

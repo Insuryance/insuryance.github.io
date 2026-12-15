@@ -8,7 +8,7 @@ sitemap: false
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>suryansham — -zsh — 80×24</title>
+<title>suryansham · zsh · 80×24</title>
 <meta name="description" content="Suryansham Tiwari's site, as a macOS Terminal.">
 <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 <style>
@@ -131,6 +131,8 @@ sitemap: false
   .cyan { color: var(--cyan); } .yellow { color: var(--yellow); } .red { color: var(--red); } .magenta { color: var(--magenta); }
   .screen a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
   .screen a:hover { color: var(--cyan); }
+  .screen a.green { color: var(--green); text-decoration: none; }
+  .screen a.green:hover { text-decoration: underline; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 12px; }
   .neo { display: flex; gap: 18px; flex-wrap: wrap; }
   .neo pre { margin: 0; font-family: inherit; }
@@ -205,7 +207,7 @@ sitemap: false
       </div>
       <div class="title-text">
         <svg class="folder" viewBox="0 0 14 12"><path fill="#6fa8ef" d="M0 2a1 1 0 0 1 1-1h4l1.4 1.4H13a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1z"/></svg>
-        <span id="title">suryansham — -zsh — 80×24</span>
+        <span id="title">suryansham · zsh · 80×24</span>
       </div>
     </div>
     <div class="screen" id="screen" tabindex="0" aria-label="Terminal"></div>
@@ -216,8 +218,8 @@ sitemap: false
     <nav class="dock" aria-label="Dock">
       <button class="ic-finder" id="dock-finder"><span class="label">Finder</span></button>
       <button class="ic-term running" id="dock-term">&gt;_<span class="label">Terminal</span></button>
-      <a class="ic-safari" href="/"><span class="label">Safari — Home</span></a>
-      <a class="ic-notes" href="/blog/"><span class="label">Notes — Blog</span></a>
+      <a class="ic-safari" href="/"><span class="label">Safari: Home</span></a>
+      <a class="ic-notes" href="/blog/"><span class="label">Notes: Blog</span></a>
       <a class="ic-mail" href="mailto:{{ site.email }}">✉<span class="label">Mail</span></a>
       <div class="sep"></div>
       <a class="ic-in" href="https://www.linkedin.com/in/suryanshamtiwari" target="_blank" rel="noopener">in<span class="label">LinkedIn</span></a>
@@ -232,6 +234,8 @@ sitemap: false
     mentoring: {{ site.data.mentoring | jsonify }},
     patents: {{ site.data.patents | jsonify }},
     awards: {{ site.data.awards | jsonify }},
+    education: {{ site.data.education | jsonify }},
+    intro: {{ site.data.profile.intro | jsonify }},
     press: {{ site.data.press | jsonify }},
     posts: [
       {%- for post in site.posts -%}
@@ -269,7 +273,8 @@ sitemap: false
     var out = [c("bold", esc(strip(w.title)))];
     var meta = [strip(w.role), strip(w.period), strip(w.location)].filter(Boolean).join(" · ");
     if (meta) out.push(c("dim", esc(meta)));
-    if (w.description) out.push("", esc(strip(w.description)));
+    if (w.lines && w.lines.length) { out.push(""); w.lines.forEach(function (l) { out.push(esc(strip(l))); }); }
+    if (w.bullets && w.bullets.length) out.push("");
     (w.bullets || []).forEach(function (b) { out.push("  • " + esc(strip(b))); });
     if (w.url) out.push("", link(w.url));
     (w.links || []).forEach(function (l) { out.push(link(l.url, strip(l.name))); });
@@ -277,7 +282,8 @@ sitemap: false
   }
 
   var workDir = {};
-  (S.work || []).forEach(function (w) { workDir[slug(w.tile || w.title) + ".md"] = file(workText(w), { url: w.url }); });
+  function workName(w) { return w.logo ? w.logo.split("/").pop().replace(/\.\w+$/, "") : slug(w.tile || w.title); }
+  (S.work || []).forEach(function (w) { workDir[workName(w) + ".md"] = file(workText(w), { url: w.url }); });
   var blogDir = {};
   (S.posts || []).forEach(function (p) {
     blogDir[p.date + "-" + p.slug + ".md"] = file(
@@ -285,21 +291,16 @@ sitemap: false
       { url: p.url });
   });
 
-  var aboutTxt = [
-    c("bold", "Suryansham Tiwari") + c("dim", " — Founder & CEO, ") + link("https://finlead.ai", "FinLead AI"),
-    "",
-    "I'm the founder and CEO of FinLead AI, where we deploy autonomy that runs",
-    "insurance back-office operations, from commission payouts, reconciliation and",
-    "reinsurance reporting to underwriting and GLMs.",
-    "",
-    "Previously, I helped companies start insurance as a vertical, build distribution",
-    "and scale it. At PhonePe, I was an early member of the Insurance category, which",
-    "grew into the largest digital insurance brokerage in India. At BARC, under INAE,",
-    "I worked on robotics for nuclear safety and agriculture. Before that, I worked",
-    "on ReDySim for the multi-body dynamics of robots.",
-    "",
-    "I like building at the seam between hardware, insurance and AI."
-  ].join("\n");
+  function wrap(text, width) {
+    var out = [], line = "";
+    text.split(/\s+/).forEach(function (w) {
+      if ((line + " " + w).trim().length > width) { out.push(line); line = w; } else line = (line + " " + w).trim();
+    });
+    if (line) out.push(line);
+    return out.join("\n");
+  }
+  var aboutTxt = c("bold", "Suryansham Tiwari") + c("dim", ", Founder & CEO of ") + link("https://finlead.ai", "FinLead AI") + "\n\n" +
+    (S.intro || []).map(function (p) { return esc(wrap(strip(p), 78)); }).join("\n\n");
 
   var contactTxt = [
     pad("Email", 10) + link("mailto:" + S.email, S.email),
@@ -314,7 +315,7 @@ sitemap: false
   }).join("\n");
 
   var awardsTxt = c("bold", "Hackathons & Awards") + "\n" + (S.awards || []).map(function (a) {
-    var t = "  " + c("yellow", "★") + " " + (a.url ? link(a.url, strip(a.title)) : esc(strip(a.title))) + c("dim", " — " + esc(strip(a.result)));
+    var t = "  " + c("yellow", "★") + " " + (a.url ? link(a.url, strip(a.title)) : esc(strip(a.title))) + c("dim", " (" + esc(strip(a.result)) + (a.scope ? ", " + esc(a.scope) : "") + ")");
     if (a.note) t += "\n      " + esc(strip(a.note));
     return t;
   }).join("\n");
@@ -322,7 +323,11 @@ sitemap: false
   var pressTxt = c("bold", "In the Press") + "\n" + (S.press || []).map(function (p) { return "  " + link(p.url, strip(p.name)); }).join("\n");
 
   var mentorTxt = c("bold", "Mentoring & Community") + "\n" + (S.mentoring || []).map(function (m) {
-    return "  " + esc(strip(m.org)) + c("dim", " — " + esc(strip(m.role)) + ", " + esc(strip(m.period)));
+    return "  " + (m.url ? link(m.url, strip(m.org)) : esc(strip(m.org))) + c("dim", ", " + esc(strip(m.role)) + ", " + esc(strip(m.period)));
+  }).join("\n");
+
+  var eduTxt = c("bold", "Education") + "\n" + (S.education || []).map(function (e) {
+    return "  " + esc(strip(e.school)) + (e.note ? c("yellow", " (" + esc(e.note) + ")") : "");
   }).join("\n");
 
   var FS = dir({
@@ -338,6 +343,7 @@ sitemap: false
     "hackathons.txt": file(awardsTxt),
     "press.txt": file(pressTxt),
     "mentoring.txt": file(mentorTxt),
+    "education.txt": file(eduTxt),
     "work": dir(workDir),
     "blog": dir(blogDir),
     "Desktop": dir({ "readme.txt": file("Try " + c("green", "help") + ", " + c("green", "neofetch") + " or " + c("green", "open blog") + ".") }),
@@ -400,64 +406,44 @@ sitemap: false
       (at === undefined ? '<span class="cursor"></span>' : '<span class="cursor" style="width:auto;color:var(--term-bg)">' + esc(at) + "</span>") + after + "</span>";
     scrollEnd();
   }
-  function setTitle() { titleEl.textContent = base(cwd).replace("~", USER) + " — -zsh — " + cols() + "×" + rows(); document.title = titleEl.textContent; }
+  function setTitle() { titleEl.textContent = base(cwd).replace("~", USER) + " · zsh · " + cols() + "×" + rows(); document.title = titleEl.textContent; }
   function cols() { return Math.max(20, Math.floor(screen.clientWidth / 7.6)); }
   function rows() { return Math.max(5, Math.floor(screen.clientHeight / 17.25)); }
 
   // ---------- commands ----------
   var startTime = Date.now();
   var C = {};
+  var MAN = {
+    about: "who I am", work: "experience, newest first", blog: "latest posts", patents: "pending patents",
+    hackathons: "hackathons and awards", mentoring: "mentoring and community", education: "education",
+    press: "media coverage", contact: "how to reach me",
+    ls: "list a folder (ls -la for details)", cd: "change folder, e.g. cd work", cat: "print a file, e.g. cat about.txt",
+    open: "open a file, folder, app or URL, e.g. open blog", tree: "show folders as a tree", pwd: "print the current folder",
+    neofetch: "system summary", sw_vers: "macOS version", say: "speak text aloud, e.g. say hello",
+    brew: "Homebrew: brew list, brew install <name>", defaults: "defaults write -g AppleInterfaceStyle light|dark",
+    osascript: "osascript -e 'display notification \"hi\"'", networkquality: "test your connection",
+    pmset: "battery status: pmset -g batt", caffeinate: "keep the Mac awake", mdfind: "Spotlight search, e.g. mdfind phonepe",
+    killall: "killall Dock restarts the Dock", system_profiler: "hardware overview", uname: "kernel info",
+    clear: "clear the screen (⌘K)", history: "previous commands", man: "describe a command", echo: "print text",
+    date: "current date and time", cal: "this month's calendar", whoami: "current user", exit: "close the window",
+    home: "back to the website", help: "list commands"
+  };
   var HELP = [
-    ["Navigation", [
-      ["ls [-la] [dir]", "list directory contents"],
-      ["cd <dir>", "change directory (try: cd work)"],
-      ["pwd", "print working directory"],
-      ["cat <file>", "print a file (try: cat about.txt)"],
-      ["open <file|app|url>", "open in Finder/Safari (try: open blog)"],
-      ["tree", "show the home folder as a tree"]
-    ]],
-    ["About me", [
-      ["about", "who I am"],
-      ["work", "experience, newest first"],
-      ["blog", "latest posts"],
-      ["patents", "pending patents"],
-      ["hackathons", "hackathons & awards"],
-      ["press", "media coverage"],
-      ["contact", "how to reach me"]
-    ]],
-    ["macOS", [
-      ["sw_vers", "macOS version"],
-      ["neofetch", "system summary"],
-      ["system_profiler", "hardware overview"],
-      ["uname [-a]", "kernel info"],
-      ["uptime", "time since boot"],
-      ["pmset -g batt", "battery status"],
-      ["say <text>", "speak text aloud"],
-      ["brew <list|install|info>", "Homebrew"],
-      ["caffeinate", "keep the Mac awake"],
-      ["defaults write …", "change a setting (theme: light|dark)"],
-      ["osascript -e …", "run AppleScript (display notification)"],
-      ["networkquality", "test your connection"],
-      ["killall Dock", "restart the Dock"],
-      ["mdfind <term>", "Spotlight search"]
-    ]],
-    ["Shell", [
-      ["whoami / hostname / date / cal", ""],
-      ["echo / history / man <cmd>", ""],
-      ["clear (⌘K or ⌃L)", "clear the screen"],
-      ["exit", "close the window"],
-      ["home", "back to the website"]
-    ]]
+    ["me", ["about", "work", "blog", "patents", "hackathons", "mentoring", "education", "press", "contact"]],
+    ["files", ["ls", "cd", "cat", "open", "tree", "pwd"]],
+    ["mac", ["neofetch", "sw_vers", "say", "brew", "defaults", "osascript", "networkquality", "pmset", "mdfind"]],
+    ["shell", ["clear", "history", "man", "date", "cal", "whoami", "exit", "home"]]
   ];
+  function cmdLink(cmd, run) { return '<a data-cmd="' + esc(run || cmd) + '" style="cursor:pointer;text-decoration:none" class="green">' + esc(cmd) + "</a>"; }
 
   C.help = function () {
-    var out = [c("bold", "zsh 5.9 (arm64-apple-darwin24.0)") + c("dim", " — Suryansham's Mac. Tab completes, ↑/↓ browse history."), ""];
+    var needsArgs = { cd: 1, cat: 1, open: 1, say: 1, brew: 1, defaults: 1, osascript: 1, man: 1, mdfind: 1 };
+    var out = [c("bold", "Suryansham's Mac") + c("dim", " · zsh 5.9 · Tab completes · ↑↓ history · man &lt;cmd&gt; explains"), ""];
     HELP.forEach(function (sec) {
-      out.push(c("cyan bold", sec[0]));
-      sec[1].forEach(function (r) { out.push("  " + c("green", esc(pad(r[0], 30))) + c("dim", esc(r[1]))); });
-      out.push("");
+      out.push(c("cyan", pad(sec[0], 7)) + sec[1].map(function (k) { return needsArgs[k] ? c("green", esc(k)) : cmdLink(k); }).join("  "));
     });
-    return out.join("\n").replace(/\n$/, "");
+    out.push("", c("dim", "Try: ") + cmdLink("neofetch") + c("dim", " · ") + cmdLink("open blog") + c("dim", " · ") + cmdLink("cd work && ls") + c("dim", " · ") + cmdLink("say hello"));
+    return out.join("\n");
   };
 
   C.ls = function (args) {
@@ -548,8 +534,8 @@ sitemap: false
     }
     if (n.url) return go(n.url);
     if (abs === norm("~/blog")) return go("/blog/", "blog");
-    if (abs === HOME || abs === norm("~/about.txt")) return go("/", "Finder — " + USER);
-    if (n.type === "dir") return c("dim", "Finder opened ") + c("blue", esc(pretty(abs))) + c("dim", " — here's what's inside:") + "\n" + C.ls([t]);
+    if (abs === HOME || abs === norm("~/about.txt")) return go("/", "Finder: " + USER);
+    if (n.type === "dir") return c("dim", "Finder opened ") + c("blue", esc(pretty(abs))) + c("dim", ". Here's what's inside:") + "\n" + C.ls([t]);
     return n.content;
   };
 
@@ -559,12 +545,15 @@ sitemap: false
   C.patents = function () { return patentsTxt; };
   C.hackathons = C.awards = function () { return awardsTxt; };
   C.press = C.media_coverage = function () { return pressTxt; };
-  C.mentoring = function () { return mentorTxt; };
+  C.mentoring = C.community = function () { return mentorTxt; };
+  C.education = function () { return eduTxt; };
   C.work = C.experience = C.portfolio = function () {
-    return (S.work || []).map(function (w) {
+    var names = (S.work || []).map(function (w) { return strip(w.title).replace(/ \(.*\)$/, ""); });
+    var widest = Math.max.apply(null, names.map(function (n) { return n.length; }));
+    return (S.work || []).map(function (w, i) {
       var meta = [strip(w.role), strip(w.period)].filter(Boolean).join(", ");
-      return c("green", "●") + " " + (w.url ? link(w.url, strip(w.title)) : c("bold", esc(strip(w.title)))) + (meta ? c("dim", "  " + esc(meta)) : "");
-    }).join("\n") + "\n\n" + c("dim", "Details: ") + c("green", "cd work && ls") + c("dim", ", then ") + c("green", "cat <file>");
+      return c("green", "●") + " " + cmdLink(names[i], "cat ~/work/" + workName(w) + ".md") + " ".repeat(widest - names[i].length + 2) + c("dim", esc(meta));
+    }).join("\n") + "\n\n" + c("dim", "Click a name, or ") + c("green", "cd work && ls");
   };
   C.blog = C.articles = function (args) {
     if (args[0] === "open") return go("/blog/", "blog");
@@ -609,9 +598,8 @@ sitemap: false
   C.reset = C.cls = C.clear;
   C.man = function (a) {
     if (!a[0]) return "What manual page do you want?\nFor example, try 'man man'.";
-    var hit = null;
-    HELP.forEach(function (s) { s[1].forEach(function (r) { if (r[0].split(/[\s/]/)[0] === a[0] && r[1]) hit = r; }); });
-    return hit ? c("bold", esc(a[0].toUpperCase()) + "(1)") + "\n\n" + c("bold", "NAME") + "\n     " + esc(a[0]) + " – " + esc(hit[1]) + "\n\n" + c("bold", "SYNOPSIS") + "\n     " + esc(hit[0]) : "No manual entry for " + esc(a[0]);
+    var d = MAN[a[0]];
+    return d ? c("bold", esc(a[0].toUpperCase()) + "(1)") + "\n\n" + c("bold", "NAME") + "\n     " + esc(a[0]) + ": " + esc(d) : "No manual entry for " + esc(a[0]);
   };
   C.which = function (a) { return a[0] ? (C[a[0]] ? "/usr/bin/" + esc(a[0]) : esc(a[0]) + " not found") : ""; };
 
@@ -759,7 +747,7 @@ sitemap: false
     if (!a.length) return "usage: sudo command";
     return "Password:" + "\n" + "Sorry, " + USER + " is not in the sudoers file. This incident will be reported.";
   };
-  C.rm = function (a) { return /-rf|-fr/.test(a.join(" ")) ? c("red", "rm: Operation not permitted") + c("dim", " — nice try.") : "rm: " + esc(a[0] || "") + ": Read-only file system"; };
+  C.rm = function (a) { return /-rf|-fr/.test(a.join(" ")) ? c("red", "rm: Operation not permitted") + c("dim", ". Nice try.") : "rm: " + esc(a[0] || "") + ": Read-only file system"; };
   C.mkdir = C.touch = C.mv = C.cp = function () { return "Read-only file system"; };
   C.ping = function (a) { var h = a[0] || "finlead.ai"; return "PING " + esc(h) + " (104.21.48.10): 56 data bytes\n64 bytes from 104.21.48.10: icmp_seq=0 ttl=57 time=18.4 ms\n64 bytes from 104.21.48.10: icmp_seq=1 ttl=57 time=17.9 ms\n\n--- " + esc(h) + " ping statistics ---\n2 packets transmitted, 2 packets received, 0.0% packet loss"; };
   C.top = C.htop = function () { return "Processes: 612 total, 3 running\nLoad Avg: 1.42, 1.37, 1.30\n\nPID    COMMAND          %CPU  MEM\n" + "412    FinLead-agents   87.2  4.1G\n" + "211    Terminal          2.1  96M\n" + "188    Safari            1.4  612M\n" + "1      launchd           0.0  12M"; };
@@ -917,9 +905,7 @@ sitemap: false
     var last = d.toLocaleString("en-US", { weekday: "short" }) + " " + d.toLocaleString("en-US", { month: "short" }) + " " +
       String(d.getDate()).padStart(2, " ") + " " + d.toTimeString().slice(0, 8);
     print("Last login: " + last + " on ttys000");
-    print(c("dim", "Welcome! Type ") + '<a data-cmd="help" style="cursor:pointer">help</a>' + c("dim", " for commands, or try ") +
-      '<a data-cmd="neofetch" style="cursor:pointer">neofetch</a>' + c("dim", ", ") + '<a data-cmd="about" style="cursor:pointer">about</a>' +
-      c("dim", ", ") + '<a data-cmd="ls" style="cursor:pointer">ls</a>' + c("dim", "."));
+    print(c("dim", "Welcome! Type ") + cmdLink("help") + c("dim", " for commands, or try ") + cmdLink("neofetch") + c("dim", ", ") + cmdLink("about") + c("dim", ", ") + cmdLink("work") + c("dim", "."));
     render();
   }
   setTitle();

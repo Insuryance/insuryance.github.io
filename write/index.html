@@ -10,7 +10,7 @@ sitemap: false
       <p class="name" style="padding-top:0">Write a post</p>
       <p class="muted">
         Draft here, then press <strong>Publish on GitHub</strong>. It opens GitHub with the post ready as
-        <code>_posts/&lt;date&gt;-&lt;slug&gt;.md</code> &mdash; click <em>Commit changes</em> and it's live in about a minute.
+        <code>_posts/&lt;date&gt;-&lt;slug&gt;.md</code>. Click <em>Commit changes</em> and it's live in about a minute.
         Drafts autosave in this browser.
       </p>
 
@@ -111,7 +111,7 @@ sitemap: false
         window.open(base, "_blank");
         status("Your post is long, so it was copied to your clipboard. Paste it into the GitHub editor, then click “Commit changes”.");
       };
-      if (navigator.clipboard) navigator.clipboard.writeText(p.content).then(go, function () { $("download").click(); window.open(base, "_blank"); status("Downloaded the .md file — paste its contents into the GitHub editor."); });
+      if (navigator.clipboard) navigator.clipboard.writeText(p.content).then(go, function () { $("download").click(); window.open(base, "_blank"); status("Downloaded the .md file. Paste its contents into the GitHub editor."); });
       else { $("download").click(); window.open(base, "_blank"); }
     }
   };

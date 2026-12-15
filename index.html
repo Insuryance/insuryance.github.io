@@ -7,22 +7,9 @@ title: Suryansham Tiwari
   <tr style="padding:0px">
     <td style="padding:2.5%;width:63%;vertical-align:middle">
       <p class="name" style="text-align: center;">Suryansham Tiwari</p>
-      <p>
-        I'm the founder and CEO of <a href="https://finlead.ai">FinLead AI</a>, where we deploy autonomy that runs
-        insurance back-office operations, from commission payouts, reconciliation and reinsurance reporting to
-        underwriting and GLMs.
-      </p>
-      <p>
-        Previously, I helped companies start insurance as a vertical, build distribution and scale it. At
-        <strong>PhonePe</strong>, I was an early member of the Insurance category, where I led new initiatives
-        from tech to distribution as it grew into the largest digital insurance brokerage. At <strong>BARC</strong>,
-        under INAE, I worked on robotics for nuclear safety and agriculture. Before that, I worked on
-        <strong>ReDySim</strong> for the multi-body dynamics of robots.
-      </p>
-      <p>
-        I like building at the seam between hardware, insurance and AI. I hold three pending patents, have won a
-        number of hackathons, and occasionally <a href="{{ '/blog/' | relative_url }}">write</a> about what I'm learning.
-      </p>
+      {%- for para in site.data.profile.intro %}
+      <p>{{ para }}</p>
+      {%- endfor %}
       <p style="text-align:center">
         <a href="mailto:{{ site.email }}">Email</a> &nbsp;/&nbsp;
         <a href="{{ '/blog/' | relative_url }}">Blog</a> &nbsp;/&nbsp;
@@ -32,10 +19,7 @@ title: Suryansham Tiwari
       </p>
     </td>
     <td class="photo-cell" style="padding:2.5%;width:40%;max-width:40%">
-      <a href="{{ '/images/surya.jpg' | relative_url }}">
-        <img class="profile-photo" alt="Suryansham Tiwari" src="{{ '/images/surya.jpg' | relative_url }}"
-             onerror="this.parentNode.outerHTML='<div class=&quot;monogram&quot;>ST</div>'">
-      </a>
+      <img class="profile-photo" alt="Suryansham Tiwari" src="{{ '/images/surya.jpg' | relative_url }}" width="600" height="600">
     </td>
   </tr>
 </tbody></table>
@@ -62,20 +46,24 @@ title: Suryansham Tiwari
 <table class="block"><tbody>
   <tr><td style="padding:20px 20px 0 20px;width:100%;vertical-align:middle"><h2>Work</h2></td></tr>
 </tbody></table>
-<table class="block"><tbody>
+<table class="block work"><tbody>
   {%- for item in site.data.work %}
   <tr>
-    <td style="padding:20px;width:25%;vertical-align:middle">
-      <div class="thumb">
-        {%- if item.image %}<img src="{{ item.image | relative_url }}" alt="{{ item.title }}">
-        {%- else %}<div>{{ item.tile | default: item.title }}{% if item.period %}<small>{{ item.period | split: ' – ' | first | split: ' ' | last }}{% if item.period contains 'Present' %} – now{% endif %}</small>{% endif %}</div>{% endif -%}
+    <td class="thumb-cell" style="padding:20px;width:25%;vertical-align:middle">
+      {% if item.url %}<a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% endif %}
+      <div class="thumb{% if item.logo %} logo{% if item.logo_wide %} wide{% endif %}{% endif %}">
+        {%- if item.logo %}<img src="{{ item.logo | relative_url }}" alt="{{ item.title }} logo" loading="lazy">
+        {%- else %}<div>{{ item.tile | default: item.title }}</div>{% endif -%}
       </div>
+      {% if item.url %}</a>{% endif %}
     </td>
     <td style="padding:20px 0;width:75%;vertical-align:middle">
       {% if item.url %}<a href="{{ item.url }}">{% endif %}<span class="papertitle">{{ item.title }}</span>{% if item.url %}</a>{% endif %}
       <br>
       <em>{{ item.role }}</em>{% if item.period %}, {{ item.period }}{% endif %}{% if item.location %} &middot; <span class="muted">{{ item.location }}</span>{% endif %}
-      {%- if item.description %}<p>{{ item.description }}</p>{% endif %}
+      {%- if item.lines %}
+      <p>{% for l in item.lines %}{{ l }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+      {%- endif %}
       {%- if item.bullets %}
       <ul class="work-bullets">
         {%- for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
@@ -94,9 +82,18 @@ title: Suryansham Tiwari
   <tr>
     <td style="padding:20px;width:100%;vertical-align:middle">
       <h2>Mentoring &amp; Community</h2>
-      {%- for m in site.data.mentoring %}
-      <p style="margin:10px 0"><span class="papertitle">{{ m.org }}</span> &mdash; <em>{{ m.role }}</em>, {{ m.period }}</p>
-      {%- endfor %}
+      <ul class="org-list">
+        {%- for m in site.data.mentoring %}
+        <li>
+          {% if m.logo %}<img class="org-logo" src="{{ m.logo | relative_url }}" alt="" loading="lazy">{% else %}<span class="org-logo"></span>{% endif %}
+          <div>
+            {% if m.url %}<a href="{{ m.url }}">{% endif %}<span class="papertitle">{{ m.org }}</span>{% if m.url %}</a>{% endif %}
+            <br><em>{{ m.role }}</em>, {{ m.period }}
+            {%- if m.note %}<br><span class="muted">{{ m.note }}</span>{% endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
     </td>
   </tr>
 </tbody></table>
@@ -113,28 +110,46 @@ title: Suryansham Tiwari
         <br>
         <strong>Suryansham Tiwari</strong> et al.
         <br>
-        Sponsored by <em>iHub &amp; HCL</em>
+        IIT Mandi, sponsored by <em>iHub &amp; HCL</em>. Scopus-indexed.
       </p>
       <p style="margin-top:18px"><strong>Patents (pending)</strong></p>
-      {%- for p in site.data.patents %}
-      <p style="margin:6px 0">{{ p.title }} &nbsp;<span class="muted">&mdash; Application {{ p.number }}</span></p>
+      <ul class="work-bullets">
+        {%- for p in site.data.patents %}
+        <li>{{ p.title }} <span class="muted">(Application {{ p.number }})</span></li>
+        {%- endfor %}
+      </ul>
+    </td>
+  </tr>
+</tbody></table>
+
+<!-- ============ Hackathons & Awards ============ -->
+<table class="block"><tbody>
+  <tr>
+    <td style="padding:20px;width:100%;vertical-align:middle">
+      <h2>Hackathons &amp; Awards</h2>
+      <p>
+        During early college I won a run of hackathons: national ones like KPIT Sparkle, UiPath's Automathon and the
+        ORF Hackathon, and international ones like UNLEASH Canada, L&amp;T's TechGIUM, Oxford University's Global Hackathon
+        and Hyundai's HSC Cup. It started with a third place in a first-year inter-college coding hackathon.
+      </p>
+      {%- for a in site.data.awards %}
+      <p style="margin:10px 0">
+        {% if a.url %}<a href="{{ a.url }}">{% endif %}<span class="papertitle">{{ a.title }}</span>{% if a.url %}</a>{% endif %}
+        &nbsp;<span class="badge">({{ a.result }})</span>{% if a.scope %} <span class="tag">{{ a.scope }}</span>{% endif %}
+        {%- if a.note %}<br>{{ a.note }}{% endif %}
+      </p>
       {%- endfor %}
     </td>
   </tr>
 </tbody></table>
 
-<!-- ============ Awards ============ -->
+<!-- ============ Education ============ -->
 <table class="block"><tbody>
   <tr>
     <td style="padding:20px;width:100%;vertical-align:middle">
-      <h2>Hackathons &amp; Awards</h2>
-      <p>It started with a third place in a first-year inter-college coding hackathon. A few since then:</p>
-      {%- for a in site.data.awards %}
-      <p style="margin:10px 0">
-        {% if a.url %}<a href="{{ a.url }}">{% endif %}<span class="papertitle">{{ a.title }}</span>{% if a.url %}</a>{% endif %}
-        &nbsp;<span class="badge">({{ a.result }})</span>
-        {%- if a.note %}<br>{{ a.note }}{% endif %}
-      </p>
+      <h2>Education</h2>
+      {%- for e in site.data.education %}
+      <p style="margin:10px 0"><span class="papertitle">{{ e.school }}</span>{% if e.note %} &nbsp;<span class="badge">({{ e.note }})</span>{% endif %}</p>
       {%- endfor %}
     </td>
   </tr>
