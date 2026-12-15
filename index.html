@@ -46,18 +46,18 @@ title: Suryansham Tiwari
 <table class="block"><tbody>
   <tr><td style="padding:20px 20px 0 20px;width:100%;vertical-align:middle"><h2>Work</h2></td></tr>
 </tbody></table>
-<table class="block work"><tbody>
+<table class="block rows"><tbody>
   {%- for item in site.data.work %}
   <tr>
-    <td class="thumb-cell" style="padding:20px;width:25%;vertical-align:middle">
+    <td class="thumb-cell">
       {% if item.url %}<a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% endif %}
       <div class="thumb{% if item.logo %} logo{% if item.logo_wide %} wide{% endif %}{% endif %}">
         {%- if item.logo %}<img src="{{ item.logo | relative_url }}" alt="{{ item.title }} logo" loading="lazy">
-        {%- else %}<div>{{ item.tile | default: item.title }}</div>{% endif -%}
+        {%- else %}<span>{{ item.tile | default: item.title }}</span>{% endif -%}
       </div>
       {% if item.url %}</a>{% endif %}
     </td>
-    <td style="padding:20px 0;width:75%;vertical-align:middle">
+    <td class="row-body">
       {% if item.url %}<a href="{{ item.url }}">{% endif %}<span class="papertitle">{{ item.title }}</span>{% if item.url %}</a>{% endif %}
       <br>
       <em>{{ item.role }}</em>{% if item.period %}, {{ item.period }}{% endif %}{% if item.location %} &middot; <span class="muted">{{ item.location }}</span>{% endif %}
@@ -127,11 +127,6 @@ title: Suryansham Tiwari
   <tr>
     <td style="padding:20px;width:100%;vertical-align:middle">
       <h2>Hackathons &amp; Awards</h2>
-      <p>
-        During early college I won a run of hackathons: national ones like KPIT Sparkle, UiPath's Automathon and the
-        ORF Hackathon, and international ones like UNLEASH Canada, L&amp;T's TechGIUM, Oxford University's Global Hackathon
-        and Hyundai's HSC Cup. It started with a third place in a first-year inter-college coding hackathon.
-      </p>
       {%- for a in site.data.awards %}
       <p style="margin:10px 0">
         {% if a.url %}<a href="{{ a.url }}">{% endif %}<span class="papertitle">{{ a.title }}</span>{% if a.url %}</a>{% endif %}
@@ -145,14 +140,21 @@ title: Suryansham Tiwari
 
 <!-- ============ Education ============ -->
 <table class="block"><tbody>
+  <tr><td style="padding:20px 20px 0 20px;width:100%;vertical-align:middle"><h2>Education</h2></td></tr>
+</tbody></table>
+<table class="block rows"><tbody>
+  {%- for e in site.data.education %}
   <tr>
-    <td style="padding:20px;width:100%;vertical-align:middle">
-      <h2>Education</h2>
-      {%- for e in site.data.education %}
-      <p style="margin:10px 0"><span class="papertitle">{{ e.school }}</span>{% if e.note %} &nbsp;<span class="badge">({{ e.note }})</span>{% endif %}</p>
-      {%- endfor %}
+    <td class="thumb-cell">
+      <a href="{{ e.url }}" tabindex="-1" aria-hidden="true"><div class="thumb logo"><img src="{{ e.logo | relative_url }}" alt="{{ e.school }} logo" loading="lazy"></div></a>
+    </td>
+    <td class="row-body">
+      <a href="{{ e.url }}"><span class="papertitle">{{ e.school }}</span></a>
+      <br><em>{{ e.degree }}</em>
+      {%- for d in e.details %}<br>{{ d }}{% endfor %}
     </td>
   </tr>
+  {%- endfor %}
 </tbody></table>
 
 <!-- ============ Press ============ -->

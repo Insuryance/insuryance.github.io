@@ -1,3 +1,13 @@
 - school: National Institute of Technology, Agartala
-  note: Gold Medallist
+  url: https://www.nita.ac.in
+  logo: /images/logos/nita.webp
+  degree: Bachelor of Technology (Gold Medallist)
+  details:
+    - "Rank 1, institute top 1%. Director's Gold Medal."
+    - "Activities: football, robotics and product innovation."
 - school: Indian Institute of Technology, Delhi
+  url: https://home.iitd.ac.in
+  logo: /images/logos/iitd.webp
+  degree: Bachelor's + Direct PhD (dropped out), Mechanical Engineering
+  details:
+    - "Selected under the NIT Agartala and IIT Delhi MoU, a top-1% programme to complete the fourth year of the B.Tech at IIT Delhi and continue to a direct PhD, which I left."

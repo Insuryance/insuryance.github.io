@@ -327,8 +327,9 @@ sitemap: false
   }).join("\n");
 
   var eduTxt = c("bold", "Education") + "\n" + (S.education || []).map(function (e) {
-    return "  " + esc(strip(e.school)) + (e.note ? c("yellow", " (" + esc(e.note) + ")") : "");
-  }).join("\n");
+    return "  " + c("bold", esc(strip(e.school))) + "\n  " + c("dim", esc(strip(e.degree || ""))) +
+      (e.details || []).map(function (d) { return "\n  " + esc(wrap(strip(d), 76)).replace(/\n/g, "\n  "); }).join("");
+  }).join("\n\n");
 
   var FS = dir({
     "Applications": dir({ "Safari.app": file("", { app: "/" }), "Notes.app": file("", { app: "/blog/" }), "Terminal.app": file("", { app: "terminal" }), "Mail.app": file("", { app: "mailto:" + S.email }) }),
