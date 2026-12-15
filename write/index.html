@@ -1,0 +1,144 @@
+---
+layout: default
+title: Write a post
+sitemap: false
+---
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<table class="block"><tbody>
+  <tr>
+    <td style="padding:20px;width:100%;vertical-align:top">
+      <p class="name" style="padding-top:0">Write a post</p>
+      <p class="muted">
+        Draft here, then press <strong>Publish on GitHub</strong>. It opens GitHub with the post ready as
+        <code>_posts/&lt;date&gt;-&lt;slug&gt;.md</code> &mdash; click <em>Commit changes</em> and it's live in about a minute.
+        Drafts autosave in this browser.
+      </p>
+
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" placeholder="What I learned automating commission payouts">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div class="field">
+          <label for="tags">Tags <span class="hint">(comma separated)</span></label>
+          <input id="tags" placeholder="insurance, ai-agents">
+        </div>
+      </div>
+      <div class="field">
+        <label for="desc">Summary <span class="hint">(one line, shown on the blog list and in link previews)</span></label>
+        <input id="desc" placeholder="Optional">
+      </div>
+      <div class="field">
+        <p class="tabs">
+          <a id="tab-write" class="active">Write</a>
+          <a id="tab-preview">Preview</a>
+          <span class="hint">Markdown. Put <code>&lt;!--more--&gt;</code> after the intro to set the excerpt.
+            Images: <a href="https://github.com/{{ site.github_repo }}/upload/{{ site.github_branch }}/images" target="_blank">upload to /images</a>, then use <code>![alt](/images/file.jpg)</code>.</span>
+        </p>
+        <textarea id="body" placeholder="Start writing…"></textarea>
+        <div id="preview" class="preview post-body" style="display:none"></div>
+      </div>
+
+      <p>
+        <button class="btn" id="publish">Publish on GitHub</button>
+        &nbsp;<button class="btn secondary" id="download">Download .md</button>
+        &nbsp;<button class="btn secondary" id="clear">New draft</button>
+      </p>
+      <p class="hint" id="status"></p>
+      <p class="hint">
+        Already published? <a href="https://github.com/{{ site.github_repo }}/tree/{{ site.github_branch }}/_posts" target="_blank">Edit or delete posts on GitHub</a>.
+      </p>
+    </td>
+  </tr>
+</tbody></table>
+
+<script>
+(function () {
+  var REPO = "{{ site.github_repo }}", BRANCH = "{{ site.github_branch }}", KEY = "draft-post-v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var fields = ["title", "date", "tags", "desc", "body"];
+
+  function today() {
+    var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+  function slugify(s) {
+    return (s || "untitled").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "untitled";
+  }
+  function yamlStr(s) { return '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }
+
+  function save() {
+    var d = {}; fields.forEach(function (f) { d[f] = $(f).value; });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  function load() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    fields.forEach(function (f) { if (d && d[f]) $(f).value = d[f]; });
+    if (!$("date").value) $("date").value = today();
+  }
+
+  function build() {
+    var title = $("title").value.trim();
+    var tags = $("tags").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+    var fm = ["---", "title: " + yamlStr(title || "Untitled")];
+    if ($("desc").value.trim()) fm.push("description: " + yamlStr($("desc").value.trim()));
+    if (tags.length) fm.push("tags: [" + tags.map(yamlStr).join(", ") + "]");
+    fm.push("---", "");
+    return {
+      filename: ($("date").value || today()) + "-" + slugify(title) + ".md",
+      content: fm.join("\n") + $("body").value.replace(/\s+$/, "") + "\n"
+    };
+  }
+
+  function status(msg) { $("status").textContent = msg; }
+
+  $("publish").onclick = function () {
+    if (!$("title").value.trim()) { status("Add a title first."); $("title").focus(); return; }
+    var p = build();
+    var base = "https://github.com/" + REPO + "/new/" + BRANCH + "/_posts?filename=" + encodeURIComponent(p.filename);
+    var full = base + "&value=" + encodeURIComponent(p.content);
+    if (full.length < 7000) {
+      window.open(full, "_blank");
+      status("Opened GitHub with your post. Click “Commit changes” to publish.");
+    } else {
+      var go = function () {
+        window.open(base, "_blank");
+        status("Your post is long, so it was copied to your clipboard. Paste it into the GitHub editor, then click “Commit changes”.");
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(p.content).then(go, function () { $("download").click(); window.open(base, "_blank"); status("Downloaded the .md file — paste its contents into the GitHub editor."); });
+      else { $("download").click(); window.open(base, "_blank"); }
+    }
+  };
+
+  $("download").onclick = function () {
+    var p = build(), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([p.content], { type: "text/markdown" }));
+    a.download = p.filename; a.click();
+  };
+
+  $("clear").onclick = function () {
+    if (!confirm("Start a new draft? The current draft will be cleared.")) return;
+    fields.forEach(function (f) { $(f).value = ""; });
+    $("date").value = today(); save(); status("");
+  };
+
+  function showTab(preview) {
+    $("tab-write").className = preview ? "" : "active";
+    $("tab-preview").className = preview ? "active" : "";
+    $("body").style.display = preview ? "none" : "block";
+    $("preview").style.display = preview ? "block" : "none";
+    if (preview) $("preview").innerHTML = window.marked ? marked.parse($("body").value || "*Nothing to preview yet.*") : "<p>Preview unavailable.</p>";
+  }
+  $("tab-write").onclick = function () { showTab(false); };
+  $("tab-preview").onclick = function () { showTab(true); };
+
+  fields.forEach(function (f) { $(f).addEventListener("input", save); });
+  load();
+})();
+</script>

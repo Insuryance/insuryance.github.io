@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+---
+<table class="block"><tbody>
+  <tr>
+    <td style="padding:20px;width:100%;vertical-align:middle">
+      <p class="name" style="padding-top:0">Blog</p>
+      <p class="muted">Notes on insurance, AI agents, hardware and building companies. Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+      {%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+      {%- for year in by_year %}
+      <h2 style="margin-top:24px">{{ year.name }}</h2>
+      <ul class="post-list">
+        {%- for post in year.items %}
+        <li>
+          <span class="post-date">{{ post.date | date: "%b %-d" }}</span>
+          <a href="{{ post.url | relative_url }}"><span class="papertitle">{{ post.title }}</span></a>
+          {%- for tag in post.tags %} <span class="tag">{{ tag }}</span>{% endfor %}
+          <div class="post-excerpt">{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</div>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+      {%- if site.posts.size == 0 %}<p>No posts yet.</p>{% endif %}
+    </td>
+  </tr>
+</tbody></table>

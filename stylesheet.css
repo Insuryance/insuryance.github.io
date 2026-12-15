@@ -1,0 +1,103 @@
+/* Site styles */
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+a { color: #1772d0; text-decoration: none; }
+a:focus, a:hover { color: #f09228; text-decoration: none; }
+
+body, td, th, tr, p, a, li {
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-size: 14px;
+}
+body { margin: 0; background: #fff; color: #000; }
+strong { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; }
+h2 { margin: 0px; font-weight: normal; font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 22px; }
+.papertitle { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; font-weight: 700; }
+.name { padding-top: 20px; margin: 0px; font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 32px; }
+span.highlight { background-color: #ffffd0; }
+
+/* Layout tables (same widths/spacing as the template) */
+table.page { width: 100%; max-width: 800px; border: 0; border-spacing: 0; border-collapse: separate; margin: 0 auto; }
+table.block { width: 100%; border: 0; border-spacing: 0; border-collapse: separate; margin: 0 auto; }
+
+.profile-photo { width: 100%; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; display: block; }
+.monogram {
+  width: 100%; aspect-ratio: 1 / 1; border-radius: 50%;
+  background: #f2f2f2; color: #888; display: flex; align-items: center; justify-content: center;
+  font-size: 56px; letter-spacing: 2px;
+}
+
+.thumb {
+  width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-weight: 700; font-size: 15px; line-height: 1.3; padding: 10px; box-sizing: border-box;
+  background: #f5f5f5; color: #444;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.thumb small { display: block; font-weight: 400; font-size: 12px; color: #888; margin-top: 4px; }
+
+.badge { color: red; }
+.muted { color: #666; }
+
+/* Small top nav on inner pages */
+.topnav { padding: 20px 20px 0 20px; margin: 0; text-align: right; }
+
+.footer { text-align: right; font-size: 12px; color: #888; margin: 0; }
+.footer a { font-size: 12px; }
+
+/* ---------- Blog ---------- */
+.post-list { list-style: none; padding: 0; margin: 10px 0 0 0; }
+.post-list li { padding: 12px 0; border-bottom: 1px solid #eee; }
+.post-list li:last-child { border-bottom: 0; }
+.post-date { color: #888; display: inline-block; min-width: 96px; }
+.post-excerpt { margin: 4px 0 0 0; color: #333; }
+.post-excerpt p { margin: 0; }
+
+.post-title { font-size: 28px; margin: 10px 0 4px 0; line-height: 1.25; }
+.post-meta { color: #888; margin: 0 0 18px 0; }
+.post-meta a { color: #1772d0; }
+.tag { display: inline-block; background: #f2f2f2; color: #555; border-radius: 3px; padding: 0 6px; font-size: 12px; margin-left: 2px; }
+.post-cover { width: 100%; border-radius: 4px; margin-bottom: 16px; }
+
+.post-body, .post-body p, .post-body li, .post-body a { font-size: 16px; line-height: 1.7; }
+.post-body strong, .post-body em, .post-body li a, .post-body p a { font-size: inherit; }
+.post-body h1, .post-body h2, .post-body h3 { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-weight: 700; margin: 28px 0 8px 0; }
+.post-body h1 { font-size: 24px; } .post-body h2 { font-size: 21px; } .post-body h3 { font-size: 18px; }
+.post-body img { max-width: 100%; border-radius: 4px; }
+.post-body blockquote { margin: 16px 0; padding: 2px 16px; border-left: 3px solid #f09228; color: #555; }
+.post-body code { font-family: Menlo, Consolas, monospace; font-size: 13px; background: #f5f5f5; padding: 1px 4px; border-radius: 3px; }
+.post-body pre { background: #f7f7f7; padding: 12px 14px; border-radius: 4px; overflow-x: auto; }
+.post-body pre code { background: none; padding: 0; }
+.post-body table { border-collapse: collapse; }
+.post-body th, .post-body td { border: 1px solid #ddd; padding: 6px 10px; font-size: 14px; }
+.rule { border: 0; border-top: 1px solid #eee; margin: 30px 0 14px 0; }
+.post-nav { margin: 0 0 6px 0; }
+
+/* ---------- Write portal ---------- */
+.field { display: block; margin: 0 0 14px 0; }
+.field label { display: block; font-weight: 700; margin-bottom: 4px; }
+.field input, .field textarea {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px;
+  font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px;
+}
+.field textarea { min-height: 340px; font-family: Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; }
+.field input:focus, .field textarea:focus { outline: none; border-color: #1772d0; }
+.row2 { display: flex; gap: 12px; }
+.row2 .field { flex: 1; }
+.btn { display: inline-block; border: 1px solid #1772d0; background: #1772d0; color: #fff; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: 'Lato', sans-serif; font-size: 14px; }
+.btn:hover { background: #f09228; border-color: #f09228; color: #fff; }
+.btn.secondary { background: #fff; color: #1772d0; }
+.btn.secondary:hover { color: #f09228; border-color: #f09228; background: #fff; }
+.tabs { margin: 0 0 8px 0; }
+.tabs a { margin-right: 10px; cursor: pointer; }
+.tabs a.active { color: #000; font-weight: 700; }
+.preview { border: 1px solid #eee; border-radius: 4px; padding: 6px 16px; min-height: 340px; }
+.hint { color: #888; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .stack td { display: block; width: 100% !important; box-sizing: border-box; }
+  .stack .photo-cell { max-width: 60% !important; margin: 0 auto; }
+  .row2 { flex-direction: column; gap: 0; }
+}
+
+/* Work bullets */
+.work-bullets { margin: 8px 0 0 0; padding-left: 18px; }
+.work-bullets li { margin: 3px 0; line-height: 1.5; }

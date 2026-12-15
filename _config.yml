@@ -1,0 +1,38 @@
+title: Suryansham Tiwari
+author: Suryansham Tiwari
+tagline: Founder & CEO, FinLead AI
+description: >-
+  Suryansham Tiwari — founder of FinLead AI, building autonomous agents for
+  insurance back-office operations. Notes on insurance, AI, and hardware.
+url: "https://insuryance.github.io"
+baseurl: ""
+email: insuryance@gmail.com
+github_repo: Insuryance/insuryance.github.io
+github_branch: main
+
+# Blog
+permalink: /blog/:year/:month/:title/
+excerpt_separator: <!--more-->
+timezone: Asia/Kolkata
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md

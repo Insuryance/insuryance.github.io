@@ -1,0 +1,932 @@
+---
+layout: null
+title: Terminal
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>suryansham — -zsh — 80×24</title>
+<meta name="description" content="Suryansham Tiwari's site, as a macOS Terminal.">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<style>
+  :root {
+    --term-bg: rgba(30, 30, 30, 0.97);
+    --term-fg: #e6e6e6;
+    --title-bg: #2b2b2b;
+    --title-fg: #b5b5b5;
+    --border: #4a4a4a;
+    --dim: #8e8e93;
+    --green: #32d74b;
+    --blue: #64a8ff;
+    --cyan: #5ad7e6;
+    --yellow: #ffd60a;
+    --red: #ff6961;
+    --magenta: #d197ff;
+    --sel: rgba(100, 168, 255, 0.35);
+    --mono: "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  body.light {
+    --term-bg: rgba(255, 255, 255, 0.98);
+    --term-fg: #1d1d1f;
+    --title-bg: #ececec;
+    --title-fg: #4d4d4d;
+    --border: #c9c9c9;
+    --dim: #7a7a7f;
+    --green: #1f8a35;
+    --blue: #1d5fd1;
+    --cyan: #0b7f8f;
+    --yellow: #9a6a00;
+    --red: #c4271b;
+    --magenta: #8f3fc6;
+    --sel: rgba(29, 95, 209, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--sys);
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 800px at 15% 10%, #e8813a 0%, transparent 55%),
+      radial-gradient(1000px 900px at 85% 20%, #9a3fbf 0%, transparent 55%),
+      radial-gradient(1200px 900px at 50% 100%, #1f3c8f 0%, transparent 60%),
+      linear-gradient(160deg, #3a1d5c, #0e1a3d);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--sel); }
+
+  /* ---------- Menu bar ---------- */
+  .menubar {
+    position: fixed; top: 0; left: 0; right: 0; height: 26px; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; color: #fff; font-size: 13px;
+    background: rgba(30, 30, 40, 0.35);
+    backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
+    user-select: none;
+  }
+  .menubar .left, .menubar .right { display: flex; align-items: center; gap: 18px; }
+  .menubar .apple { font-size: 15px; line-height: 1; }
+  .menubar .app { font-weight: 700; }
+  .menubar span.item { cursor: default; padding: 2px 0; }
+  .menubar a { color: #fff; text-decoration: none; }
+  .menubar .icon { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
+
+  /* ---------- Window ---------- */
+  .window {
+    position: absolute; top: 70px; left: 50%; transform: translateX(-50%);
+    width: min(860px, calc(100vw - 40px)); height: min(560px, calc(100vh - 160px));
+    min-width: 360px; min-height: 220px;
+    border-radius: 10px; overflow: hidden;
+    background: var(--term-bg);
+    border: 0.5px solid var(--border);
+    box-shadow: 0 0 0 0.5px rgba(0,0,0,0.6), 0 28px 70px rgba(0,0,0,0.55), 0 8px 20px rgba(0,0,0,0.35);
+    display: flex; flex-direction: column;
+    transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+    resize: both;
+  }
+  .window.maximized { top: 26px !important; left: 0 !important; transform: none !important; width: 100vw !important; height: calc(100vh - 26px) !important; border-radius: 0; resize: none; }
+  .window.minimized { opacity: 0; transform: translateX(-50%) translateY(60vh) scale(0.1); pointer-events: none; }
+  .window.closed { opacity: 0; transform: translateX(-50%) scale(0.96); pointer-events: none; }
+  .titlebar {
+    height: 28px; flex: 0 0 28px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--title-bg); color: var(--title-fg);
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px; font-weight: 600; user-select: none; cursor: default;
+  }
+  .lights { position: absolute; left: 9px; top: 8px; display: flex; gap: 8px; }
+  .lights button {
+    width: 12px; height: 12px; border-radius: 50%; padding: 0; border: 0.5px solid rgba(0,0,0,0.25);
+    cursor: pointer; position: relative; font-size: 9px; line-height: 11px; color: transparent;
+  }
+  .lights .close { background: #ff5f57; }
+  .lights .min { background: #febc2e; }
+  .lights .max { background: #28c840; }
+  .lights:hover button { color: rgba(0,0,0,0.55); }
+  body.blurred .lights button { background: #5a5a5a; border-color: transparent; }
+  body.light.blurred .lights button { background: #d0d0d0; }
+  .title-text { pointer-events: none; display: flex; align-items: center; gap: 6px; }
+  .title-text .folder { width: 14px; height: 12px; display: inline-block; vertical-align: middle; }
+
+  .screen {
+    flex: 1; overflow-y: auto; padding: 4px 6px 10px 6px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.38; color: var(--term-fg);
+    white-space: pre-wrap; word-break: break-word; cursor: text;
+  }
+  .screen::-webkit-scrollbar { width: 9px; }
+  .screen::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.45); border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
+  .line { min-height: 1.38em; }
+  .prompt-user { color: var(--term-fg); }
+  .cmdline { display: inline; }
+  .cursor {
+    display: inline-block; width: 0.62em; height: 1.18em; vertical-align: text-bottom;
+    background: var(--term-fg); opacity: 0.85; animation: blink 1.06s steps(1) infinite;
+  }
+  body.blurred .cursor { background: transparent; outline: 1px solid var(--term-fg); animation: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .dim { color: var(--dim); } .green { color: var(--green); } .blue { color: var(--blue); } .bold { font-weight: 700; }
+  .cyan { color: var(--cyan); } .yellow { color: var(--yellow); } .red { color: var(--red); } .magenta { color: var(--magenta); }
+  .screen a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+  .screen a:hover { color: var(--cyan); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 12px; }
+  .neo { display: flex; gap: 18px; flex-wrap: wrap; }
+  .neo pre { margin: 0; font-family: inherit; }
+  #hidden-input { position: absolute; left: -9999px; top: 0; opacity: 0; width: 1px; height: 1px; }
+
+  /* ---------- Dock ---------- */
+  .dock-wrap { position: fixed; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; z-index: 40; pointer-events: none; }
+  .dock {
+    pointer-events: auto; display: flex; gap: 8px; align-items: flex-end; padding: 6px 8px;
+    border-radius: 18px; background: rgba(255,255,255,0.18);
+    border: 0.5px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
+  }
+  .dock a, .dock button {
+    width: 48px; height: 48px; border-radius: 12px; border: 0; padding: 0; cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+    transition: transform .15s ease; font-family: var(--sys);
+  }
+  .dock a:hover, .dock button:hover { transform: translateY(-6px) scale(1.12); }
+  .dock .label {
+    position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: rgba(40,40,40,0.85); color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 6px;
+    opacity: 0; pointer-events: none; transition: opacity .12s;
+  }
+  .dock a:hover .label, .dock button:hover .label { opacity: 1; }
+  .dock .running::after { content: ""; position: absolute; bottom: -5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255,255,255,0.85); }
+  .ic-finder { background: linear-gradient(90deg, #8fd3ff 50%, #2f7bf5 50%); }
+  .ic-term { background: #1f1f1f; color: #e6e6e6; font-family: var(--mono); font-size: 16px; font-weight: 700; border: 1px solid #555 !important; }
+  .ic-safari { background: radial-gradient(circle, #fff 0 26%, #2f9bff 27% 70%, #e8f3ff 71%); }
+  .ic-notes { background: linear-gradient(#ffd54a 0 26%, #fffdf3 26%); }
+  .ic-mail { background: linear-gradient(#5fc0ff, #1f7bf2); color: #fff; font-size: 24px; }
+  .ic-in { background: #0a66c2; color: #fff; font-weight: 800; font-size: 22px; }
+  .ic-gh { background: #24292f; color: #fff; font-size: 22px; }
+  .dock .sep { width: 1px; height: 44px; background: rgba(255,255,255,0.35); margin: 0 2px; align-self: center; }
+
+  @media (max-width: 640px) {
+    .menubar .hide-sm { display: none; }
+    .window { top: 26px; left: 0; transform: none; width: 100vw; height: calc(100vh - 26px - 78px); border-radius: 0; min-width: 0; resize: none; }
+    .window.minimized { transform: translateY(60vh) scale(0.1); }
+    .window.closed { transform: scale(0.96); }
+    .screen { font-size: 12px; }
+    .dock a, .dock button { width: 42px; height: 42px; }
+  }
+</style>
+</head>
+<body>
+  <div class="menubar">
+    <div class="left">
+      <span class="item apple" title="About This Mac" id="apple-menu"><svg class="icon" viewBox="0 0 170 200" fill="#fff" style="width:14px;height:16px;vertical-align:-2px"><path d="M150.4 172.1c-8.2 12.3-16.9 24.3-30.1 24.5-13.2.3-17.4-7.8-32.5-7.8s-19.8 7.6-32.3 8.1c-12.9.5-22.8-13.3-31.1-25.5C7.5 146.4-5.4 101.6 11.9 71.5c8.6-15 24-24.5 40.7-24.7 12.7-.3 24.7 8.6 32.5 8.6 7.8 0 22.4-10.6 37.8-9 6.4.3 24.5 2.6 36.2 19.6-.9.6-21.6 12.6-21.4 37.7.3 30 26.3 40 26.6 40.1-.2.7-4.1 14.3-13.9 28.3zM104.1 31.4c7-8.5 11.7-20.3 10.4-32.1-10.1.4-22.3 6.7-29.5 15.2-6.5 7.5-12.2 19.5-10.6 31.1 11.2.9 22.7-5.7 29.7-14.2z"/></svg></span>
+      <span class="item app">Terminal</span>
+      <span class="item hide-sm">Shell</span>
+      <span class="item hide-sm">Edit</span>
+      <span class="item hide-sm">View</span>
+      <span class="item hide-sm">Window</span>
+      <span class="item hide-sm">Help</span>
+    </div>
+    <div class="right">
+      <span class="item hide-sm" id="battery"></span>
+      <span class="item hide-sm">
+        <svg class="icon" viewBox="0 0 16 16" fill="#fff"><path d="M8 12.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM2.2 7.6a8.2 8.2 0 0 1 11.6 0l-1 1a6.8 6.8 0 0 0-9.6 0zM4.4 9.8a5.1 5.1 0 0 1 7.2 0l-1 1a3.7 3.7 0 0 0-5.2 0z"/></svg>
+      </span>
+      <span class="item" id="clock"></span>
+    </div>
+  </div>
+
+  <div class="window" id="win">
+    <div class="titlebar" id="titlebar">
+      <div class="lights">
+        <button class="close" id="btn-close" title="Close" aria-label="Close">×</button>
+        <button class="min" id="btn-min" title="Minimize" aria-label="Minimize">−</button>
+        <button class="max" id="btn-max" title="Zoom" aria-label="Zoom">+</button>
+      </div>
+      <div class="title-text">
+        <svg class="folder" viewBox="0 0 14 12"><path fill="#6fa8ef" d="M0 2a1 1 0 0 1 1-1h4l1.4 1.4H13a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1z"/></svg>
+        <span id="title">suryansham — -zsh — 80×24</span>
+      </div>
+    </div>
+    <div class="screen" id="screen" tabindex="0" aria-label="Terminal"></div>
+    <textarea id="hidden-input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Terminal input"></textarea>
+  </div>
+
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Dock">
+      <button class="ic-finder" id="dock-finder"><span class="label">Finder</span></button>
+      <button class="ic-term running" id="dock-term">&gt;_<span class="label">Terminal</span></button>
+      <a class="ic-safari" href="/"><span class="label">Safari — Home</span></a>
+      <a class="ic-notes" href="/blog/"><span class="label">Notes — Blog</span></a>
+      <a class="ic-mail" href="mailto:{{ site.email }}">✉<span class="label">Mail</span></a>
+      <div class="sep"></div>
+      <a class="ic-in" href="https://www.linkedin.com/in/suryanshamtiwari" target="_blank" rel="noopener">in<span class="label">LinkedIn</span></a>
+      <a class="ic-gh" href="https://github.com/Insuryance" target="_blank" rel="noopener">⌥<span class="label">GitHub</span></a>
+    </nav>
+  </div>
+
+<script>
+  window.SITE = {
+    email: {{ site.email | jsonify }},
+    work: {{ site.data.work | jsonify }},
+    mentoring: {{ site.data.mentoring | jsonify }},
+    patents: {{ site.data.patents | jsonify }},
+    awards: {{ site.data.awards | jsonify }},
+    press: {{ site.data.press | jsonify }},
+    posts: [
+      {%- for post in site.posts -%}
+      { "title": {{ post.title | jsonify }}, "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}, "url": {{ post.url | jsonify }},
+        "slug": {{ post.slug | jsonify }}, "summary": {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 45 | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  };
+</script>
+{% raw %}
+<script>
+(function () {
+  "use strict";
+  var S = window.SITE;
+  var USER = "suryansham", HOST = "Suryanshams-MacBook-Pro", HOME = "/Users/" + USER;
+  var screen = document.getElementById("screen");
+  var input = document.getElementById("hidden-input");
+  var win = document.getElementById("win");
+  var titleEl = document.getElementById("title");
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function strip(s) { var d = document.createElement("div"); d.innerHTML = String(s == null ? "" : s); return d.textContent; }
+  function slug(s) { return strip(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function link(url, text) { return '<a href="' + esc(url) + '"' + (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(text || url) + "</a>"; }
+  function c(cls, s) { return '<span class="' + cls + '">' + s + "</span>"; }
+  function pad(s, n) { s = String(s); while (s.length < n) s += " "; return s; }
+  function scrollEnd() { screen.scrollTop = screen.scrollHeight; }
+
+  // ---------- virtual filesystem ----------
+  function file(content, opts) { return Object.assign({ type: "file", content: content }, opts || {}); }
+  function dir(children) { return { type: "dir", children: children || {} }; }
+
+  function workText(w) {
+    var out = [c("bold", esc(strip(w.title)))];
+    var meta = [strip(w.role), strip(w.period), strip(w.location)].filter(Boolean).join(" · ");
+    if (meta) out.push(c("dim", esc(meta)));
+    if (w.description) out.push("", esc(strip(w.description)));
+    (w.bullets || []).forEach(function (b) { out.push("  • " + esc(strip(b))); });
+    if (w.url) out.push("", link(w.url));
+    (w.links || []).forEach(function (l) { out.push(link(l.url, strip(l.name))); });
+    return out.join("\n");
+  }
+
+  var workDir = {};
+  (S.work || []).forEach(function (w) { workDir[slug(w.tile || w.title) + ".md"] = file(workText(w), { url: w.url }); });
+  var blogDir = {};
+  (S.posts || []).forEach(function (p) {
+    blogDir[p.date + "-" + p.slug + ".md"] = file(
+      c("bold", esc(p.title)) + "\n" + c("dim", esc(p.date)) + "\n\n" + esc(p.summary) + "\n\n" + c("dim", "Read it: ") + link(p.url, location.origin + p.url),
+      { url: p.url });
+  });
+
+  var aboutTxt = [
+    c("bold", "Suryansham Tiwari") + c("dim", " — Founder & CEO, ") + link("https://finlead.ai", "FinLead AI"),
+    "",
+    "I'm the founder and CEO of FinLead AI, where we deploy autonomy that runs",
+    "insurance back-office operations, from commission payouts, reconciliation and",
+    "reinsurance reporting to underwriting and GLMs.",
+    "",
+    "Previously, I helped companies start insurance as a vertical, build distribution",
+    "and scale it. At PhonePe, I was an early member of the Insurance category, which",
+    "grew into the largest digital insurance brokerage in India. At BARC, under INAE,",
+    "I worked on robotics for nuclear safety and agriculture. Before that, I worked",
+    "on ReDySim for the multi-body dynamics of robots.",
+    "",
+    "I like building at the seam between hardware, insurance and AI."
+  ].join("\n");
+
+  var contactTxt = [
+    pad("Email", 10) + link("mailto:" + S.email, S.email),
+    pad("LinkedIn", 10) + link("https://www.linkedin.com/in/suryanshamtiwari", "linkedin.com/in/suryanshamtiwari"),
+    pad("GitHub", 10) + link("https://github.com/Insuryance", "github.com/Insuryance"),
+    pad("Medium", 10) + link("https://medium.com/@insuryance", "medium.com/@insuryance"),
+    pad("Blog", 10) + link("/blog/", location.host + "/blog/")
+  ].join("\n");
+
+  var patentsTxt = c("bold", "Patents (pending)") + "\n" + (S.patents || []).map(function (p) {
+    return "  " + c("cyan", esc(p.number)) + "  " + esc(strip(p.title));
+  }).join("\n");
+
+  var awardsTxt = c("bold", "Hackathons & Awards") + "\n" + (S.awards || []).map(function (a) {
+    var t = "  " + c("yellow", "★") + " " + (a.url ? link(a.url, strip(a.title)) : esc(strip(a.title))) + c("dim", " — " + esc(strip(a.result)));
+    if (a.note) t += "\n      " + esc(strip(a.note));
+    return t;
+  }).join("\n");
+
+  var pressTxt = c("bold", "In the Press") + "\n" + (S.press || []).map(function (p) { return "  " + link(p.url, strip(p.name)); }).join("\n");
+
+  var mentorTxt = c("bold", "Mentoring & Community") + "\n" + (S.mentoring || []).map(function (m) {
+    return "  " + esc(strip(m.org)) + c("dim", " — " + esc(strip(m.role)) + ", " + esc(strip(m.period)));
+  }).join("\n");
+
+  var FS = dir({
+    "Applications": dir({ "Safari.app": file("", { app: "/" }), "Notes.app": file("", { app: "/blog/" }), "Terminal.app": file("", { app: "terminal" }), "Mail.app": file("", { app: "mailto:" + S.email }) }),
+    "Users": dir({}),
+    "System": dir({}),
+    "Library": dir({})
+  });
+  FS.children.Users.children[USER] = dir({
+    "about.txt": file(aboutTxt),
+    "contact.txt": file(contactTxt),
+    "patents.txt": file(patentsTxt),
+    "hackathons.txt": file(awardsTxt),
+    "press.txt": file(pressTxt),
+    "mentoring.txt": file(mentorTxt),
+    "work": dir(workDir),
+    "blog": dir(blogDir),
+    "Desktop": dir({ "readme.txt": file("Try " + c("green", "help") + ", " + c("green", "neofetch") + " or " + c("green", "open blog") + ".") }),
+    "Documents": dir({}),
+    "Downloads": dir({}),
+    ".zshrc": file(c("dim", "# ~/.zshrc") + "\nexport PS1='%n@%m %1~ %# '\nalias ll='ls -la'\nalias home='open ~/'\neval \"$(/opt/homebrew/bin/brew shellenv)\"")
+  });
+
+  var cwd = HOME;
+
+  function norm(path) {
+    if (!path || path === "~") return HOME;
+    path = path.replace(/^~(?=\/|$)/, HOME);
+    if (path[0] !== "/") path = cwd + "/" + path;
+    var parts = [];
+    path.split("/").forEach(function (p) {
+      if (!p || p === ".") return;
+      if (p === "..") parts.pop(); else parts.push(p);
+    });
+    return "/" + parts.join("/");
+  }
+  function node(abs) {
+    if (abs === "/") return FS;
+    var n = FS, parts = abs.split("/").filter(Boolean);
+    for (var i = 0; i < parts.length; i++) {
+      if (!n || n.type !== "dir") return null;
+      var key = parts[i], ch = n.children[key];
+      if (!ch) { // case-insensitive like APFS
+        var k = Object.keys(n.children).filter(function (x) { return x.toLowerCase() === key.toLowerCase(); })[0];
+        ch = k ? n.children[k] : null;
+      }
+      n = ch;
+    }
+    return n || null;
+  }
+  function pretty(abs) { return abs === HOME ? "~" : (abs.indexOf(HOME + "/") === 0 ? "~" + abs.slice(HOME.length) : abs); }
+  function base(abs) { return abs === HOME ? "~" : (abs === "/" ? "/" : abs.split("/").pop()); }
+
+  // ---------- output ----------
+  function print(html, cls) {
+    var d = document.createElement("div");
+    d.className = "line" + (cls ? " " + cls : "");
+    d.innerHTML = html == null ? "" : html;
+    screen.insertBefore(d, live);
+    scrollEnd();
+    return d;
+  }
+  function promptHTML() { return '<span class="prompt-user">' + USER + "@" + HOST + " " + esc(base(cwd)) + " %</span> "; }
+
+  // live input line
+  var live = document.createElement("div");
+  live.className = "line";
+  screen.appendChild(live);
+  var buf = "", caret = 0, history = [], hIdx = -1, busy = false;
+
+  function render() {
+    if (busy) { live.innerHTML = ""; return; }
+    var before = esc(buf.slice(0, caret)), at = buf[caret], after = esc(buf.slice(caret + 1));
+    live.innerHTML = promptHTML() + '<span class="cmdline">' + before +
+      (at === undefined ? '<span class="cursor"></span>' : '<span class="cursor" style="width:auto;color:var(--term-bg)">' + esc(at) + "</span>") + after + "</span>";
+    scrollEnd();
+  }
+  function setTitle() { titleEl.textContent = base(cwd).replace("~", USER) + " — -zsh — " + cols() + "×" + rows(); document.title = titleEl.textContent; }
+  function cols() { return Math.max(20, Math.floor(screen.clientWidth / 7.6)); }
+  function rows() { return Math.max(5, Math.floor(screen.clientHeight / 17.25)); }
+
+  // ---------- commands ----------
+  var startTime = Date.now();
+  var C = {};
+  var HELP = [
+    ["Navigation", [
+      ["ls [-la] [dir]", "list directory contents"],
+      ["cd <dir>", "change directory (try: cd work)"],
+      ["pwd", "print working directory"],
+      ["cat <file>", "print a file (try: cat about.txt)"],
+      ["open <file|app|url>", "open in Finder/Safari (try: open blog)"],
+      ["tree", "show the home folder as a tree"]
+    ]],
+    ["About me", [
+      ["about", "who I am"],
+      ["work", "experience, newest first"],
+      ["blog", "latest posts"],
+      ["patents", "pending patents"],
+      ["hackathons", "hackathons & awards"],
+      ["press", "media coverage"],
+      ["contact", "how to reach me"]
+    ]],
+    ["macOS", [
+      ["sw_vers", "macOS version"],
+      ["neofetch", "system summary"],
+      ["system_profiler", "hardware overview"],
+      ["uname [-a]", "kernel info"],
+      ["uptime", "time since boot"],
+      ["pmset -g batt", "battery status"],
+      ["say <text>", "speak text aloud"],
+      ["brew <list|install|info>", "Homebrew"],
+      ["caffeinate", "keep the Mac awake"],
+      ["defaults write …", "change a setting (theme: light|dark)"],
+      ["osascript -e …", "run AppleScript (display notification)"],
+      ["networkquality", "test your connection"],
+      ["killall Dock", "restart the Dock"],
+      ["mdfind <term>", "Spotlight search"]
+    ]],
+    ["Shell", [
+      ["whoami / hostname / date / cal", ""],
+      ["echo / history / man <cmd>", ""],
+      ["clear (⌘K or ⌃L)", "clear the screen"],
+      ["exit", "close the window"],
+      ["home", "back to the website"]
+    ]]
+  ];
+
+  C.help = function () {
+    var out = [c("bold", "zsh 5.9 (arm64-apple-darwin24.0)") + c("dim", " — Suryansham's Mac. Tab completes, ↑/↓ browse history."), ""];
+    HELP.forEach(function (sec) {
+      out.push(c("cyan bold", sec[0]));
+      sec[1].forEach(function (r) { out.push("  " + c("green", esc(pad(r[0], 30))) + c("dim", esc(r[1]))); });
+      out.push("");
+    });
+    return out.join("\n").replace(/\n$/, "");
+  };
+
+  C.ls = function (args) {
+    var flags = args.filter(function (a) { return a[0] === "-"; }).join("");
+    var target = args.filter(function (a) { return a[0] !== "-"; })[0];
+    var abs = norm(target || "."), n = node(abs);
+    if (!n) return "ls: " + esc(target) + ": No such file or directory";
+    if (n.type === "file") return esc(target);
+    var all = flags.indexOf("a") > -1, long = flags.indexOf("l") > -1;
+    var names = Object.keys(n.children).filter(function (k) { return all || k[0] !== "."; }).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+    if (all) names = [".", ".."].concat(names);
+    function fmt(k) {
+      var ch = k === "." || k === ".." ? { type: "dir" } : n.children[k];
+      return ch.type === "dir" ? c("blue bold", esc(k)) : (/\.app$/.test(k) ? c("magenta", esc(k)) : esc(k));
+    }
+    if (!long) return names.length ? '<div class="grid">' + names.map(function (k) { return "<span>" + fmt(k) + "</span>"; }).join("") + "</div>" : "";
+    var d = new Date(), mon = d.toLocaleString("en-US", { month: "short" }), day = pad(d.getDate(), 2), t = d.toTimeString().slice(0, 5);
+    var rowsOut = names.map(function (k) {
+      var ch = k === "." || k === ".." ? { type: "dir" } : n.children[k];
+      var size = ch.type === "dir" ? 96 + 32 * Object.keys(ch.children || {}).length : strip(ch.content || "").length;
+      return (ch.type === "dir" ? "drwxr-xr-x" : "-rw-r--r--") + "@  1 " + USER + "  staff  " + ("      " + size).slice(-6) + " " + mon + " " + day.replace(/ +$/, "").padStart(2, " ") + " " + t + " " + fmt(k);
+    });
+    return "total " + names.length * 8 + "\n" + rowsOut.join("\n");
+  };
+  C.ll = function (a) { return C.ls(["-la"].concat(a)); };
+  C.dir = C.ls;
+
+  C.cd = function (args) {
+    var t = args[0];
+    if (t === "-") t = prevDir;
+    var abs = norm(t), n = node(abs);
+    if (!n) return "cd: no such file or directory: " + esc(args[0]);
+    if (n.type !== "dir") return "cd: not a directory: " + esc(args[0]);
+    prevDir = cwd; cwd = abs; setTitle(); return null;
+  };
+  var prevDir = HOME;
+  C.pwd = function () { return esc(cwd); };
+
+  C.cat = function (args) {
+    if (!args.length) return c("dim", "usage: cat <file>");
+    return args.map(function (a) {
+      var n = node(norm(a));
+      if (!n) return "cat: " + esc(a) + ": No such file or directory";
+      if (n.type === "dir") return "cat: " + esc(a) + ": Is a directory";
+      if (n.app) return "cat: " + esc(a) + ": Is a directory";
+      return n.content;
+    }).join("\n");
+  };
+  C.less = C.more = C.head = C.bat = C.cat;
+  C.nano = C.vim = C.vi = C.code = function (args) { return c("dim", "Read-only volume. Try ") + c("green", "cat " + esc(args[0] || "about.txt")); };
+
+  C.tree = function (args) {
+    var abs = norm(args[0] || "."), n = node(abs);
+    if (!n || n.type !== "dir") return "tree: " + esc(args[0] || ".") + " [error opening dir]";
+    var out = [c("blue bold", esc(pretty(abs) === "~" ? "." : base(abs)))], dirs = 0, files = 0;
+    (function walk(node, prefix) {
+      var keys = Object.keys(node.children).filter(function (k) { return k[0] !== "."; }).sort();
+      keys.forEach(function (k, i) {
+        var last = i === keys.length - 1, ch = node.children[k];
+        out.push(prefix + (last ? "└── " : "├── ") + (ch.type === "dir" ? c("blue bold", esc(k)) : esc(k)));
+        if (ch.type === "dir") { dirs++; walk(ch, prefix + (last ? "    " : "│   ")); } else files++;
+      });
+    })(n, "");
+    out.push("", dirs + " directories, " + files + " files");
+    return out.join("\n");
+  };
+
+  function go(url, label) {
+    print(c("dim", "Opening " + esc(label || url) + "…"));
+    setTimeout(function () {
+      if (/^(https?:|mailto:)/.test(url)) window.open(url, /^mailto:/.test(url) ? "_self" : "_blank");
+      else location.href = url;
+    }, 350);
+    return null;
+  }
+  C.open = function (args) {
+    var flags = args.filter(function (a) { return a[0] === "-"; }), rest = args.filter(function (a) { return a[0] !== "-"; });
+    var t = rest.join(" ");
+    if (flags.indexOf("-a") > -1) t = "/Applications/" + t.replace(/\.app$/i, "") + ".app";
+    if (!t) return "Usage: open [-a application] file|url";
+    if (/^(https?:\/\/|mailto:)/.test(t)) return go(t);
+    if (/^[\w.-]+\.(com|ai|io|in|org|dev)(\/.*)?$/.test(t)) return go("https://" + t);
+    var abs = norm(t), n = node(abs);
+    if (!n) return "The file " + esc(abs) + " does not exist.";
+    if (n.app) {
+      if (n.app === "terminal") return c("dim", "Terminal is already running.");
+      return go(n.app, t.split("/").pop());
+    }
+    if (n.url) return go(n.url);
+    if (abs === norm("~/blog")) return go("/blog/", "blog");
+    if (abs === HOME || abs === norm("~/about.txt")) return go("/", "Finder — " + USER);
+    if (n.type === "dir") return c("dim", "Finder opened ") + c("blue", esc(pretty(abs))) + c("dim", " — here's what's inside:") + "\n" + C.ls([t]);
+    return n.content;
+  };
+
+  // content shortcuts
+  C.about = function () { return aboutTxt; };
+  C.contact = function () { return contactTxt; };
+  C.patents = function () { return patentsTxt; };
+  C.hackathons = C.awards = function () { return awardsTxt; };
+  C.press = C.media_coverage = function () { return pressTxt; };
+  C.mentoring = function () { return mentorTxt; };
+  C.work = C.experience = C.portfolio = function () {
+    return (S.work || []).map(function (w) {
+      var meta = [strip(w.role), strip(w.period)].filter(Boolean).join(", ");
+      return c("green", "●") + " " + (w.url ? link(w.url, strip(w.title)) : c("bold", esc(strip(w.title)))) + (meta ? c("dim", "  " + esc(meta)) : "");
+    }).join("\n") + "\n\n" + c("dim", "Details: ") + c("green", "cd work && ls") + c("dim", ", then ") + c("green", "cat <file>");
+  };
+  C.blog = C.articles = function (args) {
+    if (args[0] === "open") return go("/blog/", "blog");
+    if (!S.posts || !S.posts.length) return "No posts yet.";
+    return c("bold", "Latest posts") + "\n" + S.posts.slice(0, 10).map(function (p) {
+      return "  " + c("dim", p.date) + "  " + link(p.url, p.title);
+    }).join("\n") + "\n\n" + c("dim", "All posts: ") + c("green", "open blog");
+  };
+  C.home = C.gui = C.switch = function () { return go("/", "website"); };
+
+  // macOS-ish
+  C.whoami = function () { return USER; };
+  C.hostname = function () { return HOST + ".local"; };
+  C.sw_vers = function () { return "ProductName:\t\tmacOS\nProductVersion:\t\t15.2\nBuildVersion:\t\t24C101"; };
+  C.uname = function (a) { return a[0] === "-a" ? "Darwin " + HOST + ".local 24.2.0 Darwin Kernel Version 24.2.0: root:xnu-11215.61.5~2/RELEASE_ARM64_T6031 arm64" : (a[0] === "-m" ? "arm64" : "Darwin"); };
+  C.arch = function () { return "arm64"; };
+  function upStr() {
+    var s = Math.floor((Date.now() - startTime) / 1000), m = Math.floor(s / 60);
+    return m ? m + " min" + (m > 1 ? "s" : "") : s + " secs";
+  }
+  C.uptime = function () { var d = new Date(); return d.toTimeString().slice(0, 5) + "  up " + upStr() + ", 1 user, load averages: 1.42 1.37 1.30"; };
+  C.date = function () {
+    var d = new Date();
+    return d.toLocaleString("en-US", { weekday: "short" }) + " " + d.toLocaleString("en-US", { month: "short" }) + " " + String(d.getDate()).padStart(2, " ") + " " + d.toTimeString().slice(0, 8) + " IST " + d.getFullYear();
+  };
+  C.cal = function () {
+    var d = new Date(), y = d.getFullYear(), m = d.getMonth();
+    var title = d.toLocaleString("en-US", { month: "long" }) + " " + y;
+    var lines = [" ".repeat(Math.max(0, Math.floor((20 - title.length) / 2))) + title, "Su Mo Tu We Th Fr Sa"];
+    var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), row = "   ".repeat(first);
+    for (var i = 1; i <= days; i++) {
+      var cell = String(i).padStart(2, " ");
+      row += (i === d.getDate() ? '<span style="background:var(--term-fg);color:var(--term-bg)">' + cell + "</span>" : cell) + " ";
+      if ((first + i) % 7 === 0) { lines.push(row.replace(/ $/, "")); row = ""; }
+    }
+    if (row) lines.push(row.replace(/ $/, ""));
+    return lines.join("\n");
+  };
+  C.echo = function (a, raw) { return esc(raw.replace(/^echo\s?/, "").replace(/^["']|["']$/g, "").replace(/\$USER/g, USER).replace(/\$HOME/g, HOME).replace(/\$SHELL/g, "/bin/zsh")); };
+  C.history = function () { return history.slice().reverse().map(function (h, i) { return ("    " + (i + 1)).slice(-5) + "  " + esc(h); }).join("\n"); };
+  C.clear = function () { Array.prototype.slice.call(screen.querySelectorAll(".line")).forEach(function (l) { if (l !== live) l.remove(); }); return null; };
+  C.reset = C.cls = C.clear;
+  C.man = function (a) {
+    if (!a[0]) return "What manual page do you want?\nFor example, try 'man man'.";
+    var hit = null;
+    HELP.forEach(function (s) { s[1].forEach(function (r) { if (r[0].split(/[\s/]/)[0] === a[0] && r[1]) hit = r; }); });
+    return hit ? c("bold", esc(a[0].toUpperCase()) + "(1)") + "\n\n" + c("bold", "NAME") + "\n     " + esc(a[0]) + " – " + esc(hit[1]) + "\n\n" + c("bold", "SYNOPSIS") + "\n     " + esc(hit[0]) : "No manual entry for " + esc(a[0]);
+  };
+  C.which = function (a) { return a[0] ? (C[a[0]] ? "/usr/bin/" + esc(a[0]) : esc(a[0]) + " not found") : ""; };
+
+  C.neofetch = C.fastfetch = function () {
+    var logo = [
+      "                    'c.",
+      "                 ,xNMM.",
+      "               .OMMMMo",
+      "               OMMM0,",
+      "     .;loddo:' loolloddol;.",
+      "   cKMMMMMMMMMMNWMMMMMMMMMM0:",
+      " .KMMMMMMMMMMMMMMMMMMMMMMMWd.",
+      " XMMMMMMMMMMMMMMMMMMMMMMMX.",
+      ";MMMMMMMMMMMMMMMMMMMMMMMM:",
+      ":MMMMMMMMMMMMMMMMMMMMMMMM:",
+      ".MMMMMMMMMMMMMMMMMMMMMMMMX.",
+      " kMMMMMMMMMMMMMMMMMMMMMMMMWd.",
+      " .XMMMMMMMMMMMMMMMMMMMMMMMMMMk",
+      "  .XMMMMMMMMMMMMMMMMMMMMMMMMK.",
+      "    kMMMMMMMMMMMMMMMMMMMMMMd",
+      "     ;KMMMMMMMWXXWMMMMMMMk.",
+      "       .cooc,.    .,coo:."
+    ];
+    var colors = ["green", "green", "green", "green", "yellow", "yellow", "red", "red", "red", "red", "magenta", "magenta", "magenta", "blue", "blue", "blue", "blue"];
+    var info = [
+      c("green bold", USER) + "@" + c("green bold", HOST),
+      "-".repeat((USER + "@" + HOST).length),
+      c("yellow bold", "OS") + ": macOS Sequoia 15.2 arm64",
+      c("yellow bold", "Host") + ": MacBook Pro (14-inch, M3 Pro)",
+      c("yellow bold", "Kernel") + ": Darwin 24.2.0",
+      c("yellow bold", "Uptime") + ": " + upStr(),
+      c("yellow bold", "Shell") + ": zsh 5.9",
+      c("yellow bold", "Terminal") + ": Apple_Terminal",
+      c("yellow bold", "Role") + ": Founder & CEO, FinLead AI",
+      c("yellow bold", "Focus") + ": Insurance × AI × Hardware",
+      c("yellow bold", "Location") + ": Bengaluru, India",
+      c("yellow bold", "Patents") + ": " + (S.patents || []).length + " pending",
+      c("yellow bold", "Posts") + ": " + (S.posts || []).length,
+      "",
+      ["red", "yellow", "green", "cyan", "blue", "magenta"].map(function (k) { return '<span style="background:var(--' + k + ')">   </span>'; }).join("")
+    ];
+    return '<div class="neo"><pre>' + logo.map(function (l, i) { return c(colors[i], esc(l)); }).join("\n") + "</pre><pre>" + info.join("\n") + "</pre></div>";
+  };
+  C.system_profiler = function () {
+    return [c("bold", "Hardware:"), "", "    Hardware Overview:", "",
+      "      Model Name: MacBook Pro", "      Model Identifier: Mac15,6", "      Chip: Apple M3 Pro",
+      "      Total Number of Cores: 12 (6 performance and 6 efficiency)", "      Memory: 36 GB",
+      "      Owner: Suryansham Tiwari", "      Currently Building: FinLead AI"].join("\n");
+  };
+  C.pmset = function () {
+    if (!navigator.getBattery) return "Now drawing from 'AC Power'\n -InternalBattery-0 (id=4653155)\t100%; charged; 0:00 remaining present: true";
+    navigator.getBattery().then(function (b) {
+      var p = Math.round(b.level * 100);
+      print("Now drawing from '" + (b.charging ? "AC Power" : "Battery Power") + "'\n -InternalBattery-0 (id=4653155)\t" + p + "%; " + (b.charging ? (p === 100 ? "charged" : "charging") : "discharging") + "; (no estimate) present: true");
+    });
+    return null;
+  };
+  C.say = function (a, raw) {
+    var t = raw.replace(/^say\s*/, "").replace(/^-v\s+\S+\s*/, "") || "Hello, I'm Suryansham.";
+    if (window.speechSynthesis) { var u = new SpeechSynthesisUtterance(t); u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    return null;
+  };
+  C.caffeinate = function () {
+    var holder = { lock: null };
+    if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { holder.lock = l; }).catch(function () {});
+    return c("dim", "☕  Mac will stay awake while this tab is open. (^C to stop)");
+  };
+  C.brew = function (a) {
+    var sub = a[0];
+    var pkgs = ["git", "gh", "node", "python@3.12", "uv", "ffmpeg", "kicad", "arduino-cli", "platformio", "postgresql@16", "jq", "ripgrep"];
+    if (!sub || sub === "help") return "Example usage:\n  brew list\n  brew install FORMULA\n  brew info FORMULA\n  brew --version";
+    if (sub === "--version") return "Homebrew 4.4.11";
+    if (sub === "list" || sub === "ls") return '<div class="grid">' + pkgs.map(function (p) { return "<span>" + p + "</span>"; }).join("") + "</div>";
+    if (sub === "doctor") return "Your system is ready to brew.";
+    if (sub === "update") return "Already up-to-date.";
+    if (sub === "info") return a[1] === "suryansham" || a[1] === "surya" ? C.about() : c("dim", "==> ") + c("bold", esc(a[1] || "")) + "\nNot installed";
+    if (sub === "install") {
+      var name = a[1] || "";
+      if (!name) return "Error: Invalid usage: This command requires at least 1 formula or cask argument.";
+      busy = true; render();
+      var steps = [
+        c("green", "==>") + " " + c("bold", "Fetching " + esc(name)),
+        c("green", "==>") + " Downloading https://ghcr.io/v2/homebrew/core/" + esc(name) + "/blobs/sha256:" + Math.random().toString(16).slice(2, 14),
+        "######################################################################## 100.0%",
+        c("green", "==>") + " " + c("bold", "Pouring " + esc(name) + "--1.0.0.arm64_sequoia.bottle.tar.gz"),
+        "🍺  /opt/homebrew/Cellar/" + esc(name) + "/1.0.0: 42 files, 1.3MB"
+      ];
+      steps.forEach(function (s, i) { setTimeout(function () { print(s); if (i === steps.length - 1) { busy = false; render(); } }, 250 * (i + 1)); });
+      return null;
+    }
+    return "Error: Unknown command: " + esc(sub);
+  };
+  C.defaults = function (a, raw) {
+    if (/AppleInterfaceStyle|theme|appearance/i.test(raw)) {
+      var light = /light/i.test(raw) || /-delete/.test(raw);
+      document.body.classList.toggle("light", light);
+      try { localStorage.setItem("term-theme", light ? "light" : "dark"); } catch (e) {}
+      return c("dim", "Appearance set to " + (light ? "Light" : "Dark") + ".");
+    }
+    if (a[0] === "read") return "{\n    AppleInterfaceStyle = " + (document.body.classList.contains("light") ? "Light" : "Dark") + ";\n    NSUserName = " + USER + ";\n}";
+    return c("dim", "Try: defaults write -g AppleInterfaceStyle light  (or dark)");
+  };
+  C.theme = function (a) { return C.defaults([], "theme " + (a[0] || (document.body.classList.contains("light") ? "dark" : "light"))); };
+  C.osascript = function (a, raw) {
+    var m = raw.match(/display (?:notification|dialog|alert) "([^"]*)"/);
+    if (m) { notify(m[1]); return null; }
+    if (/say "([^"]*)"/.test(raw)) return C.say([], "say " + raw.match(/say "([^"]*)"/)[1]);
+    return c("dim", "Try: osascript -e 'display notification \"Hello\"'");
+  };
+  C.networkquality = function () {
+    busy = true; render();
+    var t0 = performance.now();
+    fetch("/feed.xml?nq=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (txt) {
+      var ms = Math.max(1, performance.now() - t0), kb = txt.length / 1024;
+      print("==== SUMMARY ====");
+      print("Uplink capacity: " + (40 + Math.random() * 60).toFixed(3) + " Mbps");
+      print("Downlink capacity: " + Math.max(1, (kb * 8 / ms) * 1000 / 1024 * 12).toFixed(3) + " Mbps");
+      print("Responsiveness: " + (ms < 150 ? "High" : ms < 400 ? "Medium" : "Low") + " (" + Math.round(ms) + " milliseconds | " + Math.round(60000 / ms) + " RPM)");
+      print("Idle Latency: " + Math.round(ms / 2) + " milliseconds");
+    }).catch(function () { print("networkquality: could not reach the test server"); })
+      .then(function () { busy = false; render(); });
+    return c("dim", "Testing…");
+  };
+  C.killall = function (a) {
+    if ((a[0] || "").toLowerCase() === "dock") {
+      var d = document.querySelector(".dock-wrap"); d.style.transition = "opacity .2s"; d.style.opacity = "0";
+      setTimeout(function () { d.style.opacity = "1"; }, 700); return null;
+    }
+    if ((a[0] || "").toLowerCase() === "terminal") return C.exit();
+    return "No matching processes belonging to you were found";
+  };
+  C.mdfind = function (a) {
+    var q = a.join(" ").toLowerCase(); if (!q) return "mdfind: no query specified";
+    var hits = [];
+    (function walk(n, p) {
+      Object.keys(n.children).forEach(function (k) {
+        var ch = n.children[k], path = p + "/" + k;
+        if (ch.type === "dir") walk(ch, path);
+        else if (k.toLowerCase().indexOf(q) > -1 || strip(ch.content || "").toLowerCase().indexOf(q) > -1) hits.push(path);
+      });
+    })(FS, "");
+    return hits.length ? hits.map(esc).join("\n") : "";
+  };
+  C.sudo = function (a) {
+    if (!a.length) return "usage: sudo command";
+    return "Password:" + "\n" + "Sorry, " + USER + " is not in the sudoers file. This incident will be reported.";
+  };
+  C.rm = function (a) { return /-rf|-fr/.test(a.join(" ")) ? c("red", "rm: Operation not permitted") + c("dim", " — nice try.") : "rm: " + esc(a[0] || "") + ": Read-only file system"; };
+  C.mkdir = C.touch = C.mv = C.cp = function () { return "Read-only file system"; };
+  C.ping = function (a) { var h = a[0] || "finlead.ai"; return "PING " + esc(h) + " (104.21.48.10): 56 data bytes\n64 bytes from 104.21.48.10: icmp_seq=0 ttl=57 time=18.4 ms\n64 bytes from 104.21.48.10: icmp_seq=1 ttl=57 time=17.9 ms\n\n--- " + esc(h) + " ping statistics ---\n2 packets transmitted, 2 packets received, 0.0% packet loss"; };
+  C.top = C.htop = function () { return "Processes: 612 total, 3 running\nLoad Avg: 1.42, 1.37, 1.30\n\nPID    COMMAND          %CPU  MEM\n" + "412    FinLead-agents   87.2  4.1G\n" + "211    Terminal          2.1  96M\n" + "188    Safari            1.4  612M\n" + "1      launchd           0.0  12M"; };
+  C.git = function (a) { return a[0] === "log" ? c("yellow", "commit 1c4ea50") + " (HEAD -> main)\nAuthor: Suryansham\n\n    Building at the seam of insurance, hardware and AI." : "fatal: not a git repository (or any of the parent directories): .git"; };
+  C.exit = C.logout = function () { closeWin(); return null; };
+  C.hi = C.hello = function () { return "Hey 👋  Type " + c("green", "help") + " to look around."; };
+
+  // ---------- parsing / execution ----------
+  function run(raw) {
+    var line = raw.trim();
+    print(promptHTML() + esc(raw));
+    if (!line) return;
+    history.unshift(line); hIdx = -1;
+    line.split(/\s*(?:&&|;)\s*/).forEach(function (part) {
+      if (!part) return;
+      var tokens = (part.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(function (t) { return t.replace(/^["']|["']$/g, ""); });
+      var cmd = tokens.shift(), fn = C[cmd] || C[cmd.toLowerCase()];
+      if (!fn) { print("zsh: command not found: " + esc(cmd)); return; }
+      try { var out = fn(tokens, part); if (out != null && out !== "") print(out); }
+      catch (e) { print(c("red", "zsh: " + esc(e.message))); }
+    });
+  }
+
+  function complete() {
+    var parts = buf.slice(0, caret).split(" "), word = parts.pop();
+    var options;
+    if (!parts.length) options = Object.keys(C);
+    else {
+      var dirPart = word.lastIndexOf("/") > -1 ? word.slice(0, word.lastIndexOf("/") + 1) : "";
+      var n = node(norm(dirPart || "."));
+      options = n && n.type === "dir" ? Object.keys(n.children).map(function (k) { return dirPart + k + (n.children[k].type === "dir" ? "/" : ""); }) : [];
+    }
+    var m = options.filter(function (o) { return o.toLowerCase().indexOf(word.toLowerCase()) === 0; }).sort();
+    if (m.length === 1) {
+      var add = m[0] + (m[0].slice(-1) === "/" ? "" : " ");
+      buf = parts.concat([add]).join(" ") + buf.slice(caret); caret = (parts.concat([add]).join(" ")).length;
+    } else if (m.length > 1) {
+      var pre = m.reduce(function (a, b) { var i = 0; while (i < a.length && a[i].toLowerCase() === b[i].toLowerCase()) i++; return a.slice(0, i); });
+      if (pre.length > word.length) { buf = parts.concat([pre]).join(" ") + buf.slice(caret); caret = parts.concat([pre]).join(" ").length; }
+      else { print(promptHTML() + esc(buf)); print('<div class="grid">' + m.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>"); }
+    }
+    render();
+  }
+
+  function onKey(e) {
+    if (busy && !(e.ctrlKey && e.key === "c")) { e.preventDefault(); return; }
+    var k = e.key;
+    if ((e.metaKey && k === "k") || (e.ctrlKey && k === "l")) { e.preventDefault(); C.clear(); render(); return; }
+    if (e.ctrlKey && k === "c") { e.preventDefault(); print(promptHTML() + esc(buf) + "^C"); buf = ""; caret = 0; busy = false; render(); return; }
+    if (e.ctrlKey && k === "a") { e.preventDefault(); caret = 0; render(); return; }
+    if (e.ctrlKey && k === "e") { e.preventDefault(); caret = buf.length; render(); return; }
+    if (e.ctrlKey && k === "u") { e.preventDefault(); buf = buf.slice(caret); caret = 0; render(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return; // allow copy/paste shortcuts
+    if (k === "Enter") { e.preventDefault(); var b = buf; buf = ""; caret = 0; run(b); render(); input.value = ""; return; }
+    if (k === "Backspace") { e.preventDefault(); if (caret > 0) { buf = buf.slice(0, caret - 1) + buf.slice(caret); caret--; } render(); return; }
+    if (k === "Delete") { e.preventDefault(); buf = buf.slice(0, caret) + buf.slice(caret + 1); render(); return; }
+    if (k === "ArrowLeft") { e.preventDefault(); caret = Math.max(0, caret - 1); render(); return; }
+    if (k === "ArrowRight") { e.preventDefault(); caret = Math.min(buf.length, caret + 1); render(); return; }
+    if (k === "ArrowUp") { e.preventDefault(); if (hIdx < history.length - 1) { hIdx++; buf = history[hIdx]; caret = buf.length; } render(); return; }
+    if (k === "ArrowDown") { e.preventDefault(); if (hIdx > 0) { hIdx--; buf = history[hIdx]; } else { hIdx = -1; buf = ""; } caret = buf.length; render(); return; }
+    if (k === "Tab") { e.preventDefault(); complete(); return; }
+    if (k.length === 1) { e.preventDefault(); buf = buf.slice(0, caret) + k + buf.slice(caret); caret++; render(); }
+  }
+  input.addEventListener("keydown", onKey);
+  // mobile keyboards & paste deliver text through input events
+  input.addEventListener("input", function () {
+    if (input.value) { var v = input.value.replace(/\r?\n/g, ""); buf = buf.slice(0, caret) + v + buf.slice(caret); caret += v.length; input.value = ""; render(); }
+  });
+  input.addEventListener("paste", function (e) {
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData("text").replace(/\r?\n/g, " ");
+    buf = buf.slice(0, caret) + t + buf.slice(caret); caret += t.length; render();
+  });
+
+  function focusInput() { if (!String(window.getSelection())) input.focus({ preventScroll: true }); }
+  screen.addEventListener("mouseup", focusInput);
+  screen.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-cmd]"); if (t) { e.preventDefault(); run(t.getAttribute("data-cmd")); render(); focusInput(); return; }
+    if (e.target.closest("a")) return;
+    focusInput();
+  });
+  window.addEventListener("focus", function () { document.body.classList.remove("blurred"); });
+  input.addEventListener("blur", function () { document.body.classList.add("blurred"); });
+  input.addEventListener("focus", function () { document.body.classList.remove("blurred"); });
+
+  // ---------- window chrome ----------
+  function closeWin() {
+    print("\n[Process completed]");
+    win.classList.add("closed");
+    document.getElementById("dock-term").classList.remove("running");
+  }
+  function reopen() {
+    var wasClosed = win.classList.contains("closed");
+    win.classList.remove("closed", "minimized");
+    document.getElementById("dock-term").classList.add("running");
+    if (wasClosed) { C.clear(); cwd = HOME; setTitle(); boot(); }
+    setTimeout(focusInput, 50);
+  }
+  document.getElementById("btn-close").onclick = function (e) { e.stopPropagation(); closeWin(); };
+  document.getElementById("btn-min").onclick = function (e) { e.stopPropagation(); win.classList.add("minimized"); };
+  document.getElementById("btn-max").onclick = function (e) { e.stopPropagation(); win.classList.toggle("maximized"); setTimeout(setTitle, 300); };
+  document.getElementById("titlebar").ondblclick = function () { win.classList.toggle("maximized"); setTimeout(setTitle, 300); };
+  document.getElementById("dock-term").onclick = reopen;
+  document.getElementById("dock-finder").onclick = function () { reopen(); setTimeout(function () { run("open ~/"); render(); }, 80); };
+  document.getElementById("apple-menu").onclick = function () { reopen(); setTimeout(function () { run("neofetch"); render(); }, 80); };
+
+  // drag window by title bar
+  (function () {
+    var tb = document.getElementById("titlebar"), drag = null;
+    tb.addEventListener("mousedown", function (e) {
+      if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth <= 640) return;
+      var r = win.getBoundingClientRect();
+      win.style.transform = "none"; win.style.left = r.left + "px"; win.style.top = r.top + "px";
+      drag = { x: e.clientX - r.left, y: e.clientY - r.top };
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!drag) return;
+      win.style.left = Math.max(-win.offsetWidth + 80, Math.min(window.innerWidth - 80, e.clientX - drag.x)) + "px";
+      win.style.top = Math.max(26, Math.min(window.innerHeight - 40, e.clientY - drag.y)) + "px";
+    });
+    window.addEventListener("mouseup", function () { drag = null; });
+  })();
+  if (window.ResizeObserver) new ResizeObserver(setTitle).observe(screen);
+
+  // ---------- menu bar clock & battery ----------
+  function tick() {
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      d.toLocaleString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleString("en-US", { month: "short" }) + "  " +
+      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+  tick(); setInterval(tick, 10000);
+  if (navigator.getBattery) navigator.getBattery().then(function (b) {
+    function upd() { document.getElementById("battery").textContent = Math.round(b.level * 100) + "%" + (b.charging ? " ⚡" : ""); }
+    upd(); b.addEventListener("levelchange", upd); b.addEventListener("chargingchange", upd);
+  });
+
+  // ---------- notifications (osascript) ----------
+  function notify(text) {
+    var n = document.createElement("div");
+    n.style.cssText = "position:fixed;top:36px;right:12px;z-index:60;width:320px;padding:12px 14px;border-radius:14px;" +
+      "background:rgba(245,245,245,0.85);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);color:#111;font-size:13px;" +
+      "box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .3s,transform .3s;transform:translateX(20px);opacity:0";
+    n.innerHTML = '<div style="font-weight:600;margin-bottom:2px">Script Editor</div>' + esc(text);
+    document.body.appendChild(n);
+    requestAnimationFrame(function () { n.style.opacity = "1"; n.style.transform = "none"; });
+    setTimeout(function () { n.style.opacity = "0"; setTimeout(function () { n.remove(); }, 400); }, 3500);
+  }
+
+  // ---------- boot ----------
+  try { if (localStorage.getItem("term-theme") === "light") document.body.classList.add("light"); } catch (e) {}
+  function boot() {
+    var d = new Date();
+    var last = d.toLocaleString("en-US", { weekday: "short" }) + " " + d.toLocaleString("en-US", { month: "short" }) + " " +
+      String(d.getDate()).padStart(2, " ") + " " + d.toTimeString().slice(0, 8);
+    print("Last login: " + last + " on ttys000");
+    print(c("dim", "Welcome! Type ") + '<a data-cmd="help" style="cursor:pointer">help</a>' + c("dim", " for commands, or try ") +
+      '<a data-cmd="neofetch" style="cursor:pointer">neofetch</a>' + c("dim", ", ") + '<a data-cmd="about" style="cursor:pointer">about</a>' +
+      c("dim", ", ") + '<a data-cmd="ls" style="cursor:pointer">ls</a>' + c("dim", "."));
+    render();
+  }
+  setTitle();
+  boot();
+  setTimeout(focusInput, 100);
+})();
+</script>
+{% endraw %}
+</body>
+</html>

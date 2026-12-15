@@ -1,0 +1,101 @@
+# Each entry renders as one row in the Work section (newest first).
+# Fields: title, org, url, role, period, location, tile, image (optional square image), description, bullets, links
+- title: FinLead AI
+  url: https://finlead.ai
+  role: Founder
+  period: Jan 2026 – Present
+  tile: FinLead AI
+  description: >-
+    Foundational models &times; insurance. Backed by Entrepreneurs First (Reid Hoffman, Demis Hassabis),
+    Transpose (investor in Groq, SpaceX) and Plug and Play (investor in PayPal), among others.
+
+- title: Entrepreneurs First
+  url: https://www.joinef.com
+  role: Entrepreneur in Residence
+  period: Oct 2025 – Dec 2025
+  location: San Francisco Bay Area
+  tile: Entrepreneurs First
+  description: Insurance and health insurance.
+
+- title: GreenbirdInsure Consultants
+  role: Consultant
+  period: May 2024 – Aug 2025
+  location: Remote
+  tile: GreenbirdInsure
+  bullets:
+    - Helped fintechs start their insurance vertical from scratch &mdash; API integrations, compliance, agency and PoSPs through to sales and impact.
+    - Consulted US insurers such as Lemonade on new use cases.
+    - Worked on a parametric commission framework for India, partially adopted in IRDAI's recent consultation paper.
+
+- title: PhonePe
+  url: https://www.phonepe.com/insurance/
+  role: Category Management, Insurance
+  period: Jan 2023 – Feb 2024
+  tile: PhonePe
+  description: Early bird, 0 &rarr; 10, with $2M of impact. Everything @Insurance.
+  bullets:
+    - PhonePe emerged as the largest digital insurance broker in India.
+    - Holds 15% of India's digital four-wheeler insurance market.
+    - Drove over 65% growth in digital two-wheeler insurance in India.
+
+- title: UNLEASH
+  url: https://unleash.org
+  role: Senior Evaluator and Judge
+  period: Jun 2022
+  location: Mysore, India
+  tile: UNLEASH
+  description: Evaluator and selection judge for the UNLEASH India Hackathon, sponsored by the Government of Denmark.
+
+- title: Bhabha Atomic Research Centre (BARC)
+  role: Sponsored Scientist, INAE
+  period: Apr 2022 – Jun 2022
+  location: Trombay, Maharashtra
+  tile: BARC
+  bullets:
+    - Mentored by Dr R. Balasubramaniam, Head of Precise Engineering, Nuclear Program, BARC.
+    - Worked on nuclear robotics use cases and implemented guardrails around them.
+    - Worked on societal-impact projects to improve revenue yield in Tripura, and drafted policy and strategy to grow livelihoods and the agricultural ecosystem in the North Eastern states &mdash; a draft taken up by the Government of Tripura.
+  links:
+    - name: INAE Annual Report 2021&ndash;22
+      url: https://www.inae.in/wp-content/uploads/2023/03/INAE-Annual-Report-2021-22.pdf
+
+- title: Indian Institute of Technology, Mandi
+  role: Anubhav Fellow
+  period: Jan 2022 – Apr 2022
+  tile: IIT Mandi
+  bullets:
+    - Developed deep reinforcement learning models in a ball-balancing environment using Unity 3D.
+    - Worked with Prof. Varun Dutt; published in a Scopus-indexed journal.
+
+- title: Indian Institute of Technology, Kanpur
+  role: Meta-Materials Researcher
+  period: Dec 2021 – Apr 2022
+  location: Remote
+  tile: IIT Kanpur
+  bullets:
+    - CAD optimisation techniques for metamaterial 3D-printing processes.
+    - ANSYS and MATLAB simulations of stress&ndash;strain, multi-point failure and 3D-printing behaviour.
+    - Worked under Prof. Tanmoy Mukhopadhyay (University of Southampton, formerly IIT Kanpur).
+
+- title: Indian Institute of Technology, Jodhpur
+  role: Multibody Simulation Researcher
+  period: Jan 2022 – Feb 2022
+  location: Remote
+  tile: IIT Jodhpur
+  description: >-
+    Worked on the multibody dynamics of bionic products, building complex solvers from scratch.
+    <span class="badge">(Most innovative solution of the internship)</span>
+
+- title: Automotive Research Association of India (ARAI)
+  role: Market Research Analyst
+  period: Dec 2021 – Jan 2022
+  location: Pune
+  tile: ARAI
+  bullets:
+    - Implemented the Robot Operating System on manipulators (vehicle-component assembly robots).
+    - Improved edge-case handling by 250% and cut excess assembly-robot time.
+    - Learned vehicle testing from a regulator's point of view, and mechanisms that make EVs more efficient.
+
+- title: Oil and Natural Gas Corporation (ONGC)
+  role: Hardware Engineering
+  tile: ONGC

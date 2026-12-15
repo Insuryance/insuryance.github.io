@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- assign words = content | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<table class="block"><tbody>
+  <tr>
+    <td style="padding:20px;width:100%;vertical-align:middle">
+      <p class="post-title">{{ page.title }}</p>
+      <p class="post-meta">
+        {{ page.date | date: "%B %-d, %Y" }} &nbsp;&middot;&nbsp; {{ minutes }} min read
+        {%- if page.tags.size > 0 %} &nbsp;&middot;&nbsp;
+          {%- for tag in page.tags %} <span class="tag">{{ tag }}</span>{% endfor -%}
+        {%- endif %}
+      </p>
+      {%- if page.cover %}
+      <img class="post-cover" src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
+      {%- endif %}
+      <div class="post-body">
+        {{ content }}
+      </div>
+      <hr class="rule">
+      <p class="post-nav">
+        {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% endif -%}
+        {%- if page.previous and page.next %} &nbsp;/&nbsp; {% endif -%}
+        {%- if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif -%}
+      </p>
+      <p class="post-meta"><a href="{{ '/blog/' | relative_url }}">All posts</a> &nbsp;/&nbsp; <a href="mailto:{{ site.email }}?subject=Re: {{ page.title | uri_escape }}">Reply by email</a></p>
+    </td>
+  </tr>
+</tbody></table>
