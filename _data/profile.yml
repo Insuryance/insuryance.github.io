@@ -1,15 +1,15 @@
 # Homepage intro and terminal `about`. HTML allowed; the terminal strips tags.
 intro:
   - >-
-    I'm the founder and CEO of <a href="https://finlead.ai">FinLead AI</a>, where we deploy autonomy that runs
-    insurance back-office operations, from commission payouts, reconciliation and reinsurance reporting to
-    underwriting and GLMs.
+    Building <a href="https://finlead.ai">FinLead AI</a> to deploy autonomy that runs insurance back-office
+    operations, from commission payouts, reconciliation and reinsurance reporting to underwriting and GLMs.
   - >-
     Previously, I helped companies start insurance as a vertical, build distribution and scale it. At
     <strong>PhonePe</strong>, I was an early member of the Insurance category, where I led new initiatives
     from tech to distribution as it grew into the largest digital insurance brokerage. At <strong>BARC</strong>,
     under INAE, I worked on robotics for nuclear safety and agriculture. Before that, I worked on
     <strong>ReDySim</strong> for the multi-body dynamics of robots.
+  - I like to work, work and work.
   - >-
-    I like building at the seam between hardware, insurance and AI. I hold three pending patents, have won a
+    I like building at the seam between hardware, insurance and AI. I hold four pending patents, have won a
     number of hackathons, and occasionally <a href="/blog/">write</a> about what I'm learning.

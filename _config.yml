@@ -1,6 +1,14 @@
 title: Suryansham Tiwari
 author: Suryansham Tiwari
 tagline: Founder & CEO, FinLead AI
+image: /images/surya.jpg
+linkedin_url: https://www.linkedin.com/in/suryatiwarii
+social:
+  name: Suryansham Tiwari
+  links:
+    - https://www.linkedin.com/in/suryatiwarii
+    - https://github.com/Insuryance
+    - https://medium.com/@insuryance
 description: >-
   Suryansham Tiwari, founder of FinLead AI. Autonomy for insurance
   back-office operations. Notes on insurance, AI and hardware.
@@ -23,6 +31,7 @@ kramdown:
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 feed:
   path: feed.xml

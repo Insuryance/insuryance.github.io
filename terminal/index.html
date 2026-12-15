@@ -222,7 +222,7 @@ sitemap: false
       <a class="ic-notes" href="/blog/"><span class="label">Notes: Blog</span></a>
       <a class="ic-mail" href="mailto:{{ site.email }}">✉<span class="label">Mail</span></a>
       <div class="sep"></div>
-      <a class="ic-in" href="https://www.linkedin.com/in/suryanshamtiwari" target="_blank" rel="noopener">in<span class="label">LinkedIn</span></a>
+      <a class="ic-in" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">in<span class="label">LinkedIn</span></a>
       <a class="ic-gh" href="https://github.com/Insuryance" target="_blank" rel="noopener">⌥<span class="label">GitHub</span></a>
     </nav>
   </div>
@@ -230,6 +230,7 @@ sitemap: false
 <script>
   window.SITE = {
     email: {{ site.email | jsonify }},
+    linkedin: {{ site.linkedin_url | jsonify }},
     work: {{ site.data.work | jsonify }},
     mentoring: {{ site.data.mentoring | jsonify }},
     patents: {{ site.data.patents | jsonify }},
@@ -304,7 +305,7 @@ sitemap: false
 
   var contactTxt = [
     pad("Email", 10) + link("mailto:" + S.email, S.email),
-    pad("LinkedIn", 10) + link("https://www.linkedin.com/in/suryanshamtiwari", "linkedin.com/in/suryanshamtiwari"),
+    pad("LinkedIn", 10) + link(S.linkedin, S.linkedin.replace("https://www.", "")),
     pad("GitHub", 10) + link("https://github.com/Insuryance", "github.com/Insuryance"),
     pad("Medium", 10) + link("https://medium.com/@insuryance", "medium.com/@insuryance"),
     pad("Blog", 10) + link("/blog/", location.host + "/blog/")

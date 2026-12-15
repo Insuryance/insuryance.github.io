@@ -1,5 +1,6 @@
 # scope: National or International
 - title: Oxford University Global Hackathon
+  url: https://oxr.eng.ox.ac.uk/hackox/
   result: Winner
   scope: International
   note: XR-based solution to reduce collateral damage from flash floods.
@@ -8,18 +9,22 @@
   url: https://unleash.org/unleash-hacks-july2/
   note: Rural <em>Vayurakshak</em> concept to reduce air pollution.
 - title: L&amp;T TechGIUM
+  url: https://ltts.techgium.com
   result: International Finalist, Regional Winner
   scope: International
   note: Curved solar panels with 21.7% higher efficiency.
 - title: Hyundai H-Social Creator (HSC) Cup, 2020 and 2021
+  url: https://www.youtube.com/watch?v=9IRZ1SCwzNw
   result: Top 10 Finalist, Regional Winner
   scope: International
-- title: UiPath Automathon
+- title: UiPath AgentHack, Community Annual Global Hackathon
+  url: https://www.uipath.com/community-blog/community-news/uipath-community-annual-global-hackathon-2025
   result: Winner
   scope: National
   note: Automatic air-pollution detection using smog density and the socio-activity of birds.
 - title: KPIT Sparkle
-  result: Winner
+  url: https://sparkle.kpit.com/
+  result: Winner, Most Loved and Voted Project Award
   scope: National
 - title: Huawei AI Award at McHacks (MLH)
   result: Winner

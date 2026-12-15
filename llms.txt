@@ -1,0 +1,67 @@
+---
+layout: null
+sitemap: false
+---
+{%- capture nl %}
+{% endcapture -%}
+# {{ site.author }}
+
+> {{ site.tagline }}. Building autonomy for insurance back-office operations. Based in Bengaluru, India.
+
+This file is a plain-text profile of {{ site.author }} for AI agents and LLMs. It is generated from the same data as {{ site.url }} and the terminal at {{ site.url }}/terminal/, so all three stay in sync.
+
+## About
+
+{% for p in site.data.profile.intro %}{{ p | strip_html | normalize_whitespace }}
+
+{% endfor -%}
+## Contact
+
+- Website: {{ site.url }}
+- Email: {{ site.email }}
+- LinkedIn: {{ site.linkedin_url }}
+- GitHub: https://github.com/Insuryance
+- Medium: https://medium.com/@insuryance
+- Blog: {{ site.url }}/blog/ (RSS: {{ site.url }}/feed.xml)
+
+## Work
+
+{% for w in site.data.work %}### {{ w.title | strip_html }}
+{{ w.role }}{% if w.period %}, {{ w.period }}{% endif %}{% if w.location %}, {{ w.location }}{% endif %}{% if w.url %}
+URL: {{ w.url }}{% endif %}
+{% for l in w.lines %}{% if l != "" %}{{ l | strip_html }}
+{% endif %}{% endfor %}{% for b in w.bullets %}- {{ b | strip_html }}
+{% endfor %}{% for l in w.links %}- {{ l.name | strip_html }}: {{ l.url }}
+{% endfor %}
+{% endfor -%}
+## Mentoring and community
+
+{% for m in site.data.mentoring %}- {{ m.org | strip_html }}: {{ m.role }}, {{ m.period }}{% if m.note %}. {{ m.note | strip_html }}{% endif %}
+{% endfor %}
+## Education
+
+{% for e in site.data.education %}### {{ e.school }}
+{{ e.degree }}
+{% for d in e.details %}- {{ d }}
+{% endfor %}
+{% endfor -%}
+## Research
+
+- Development of Deep Reinforcement Learning Models in a Ball Balancing Environment using Unity3D (IIT Mandi, sponsored by iHub and HCL; Scopus-indexed): https://www.researchgate.net/publication/390231443_Development_of_Deep_Reinforcement_Learning_models_in_a_Ball_Balancing_Environment_using_Unity3D
+
+## Patents (pending, India)
+
+{% for p in site.data.patents %}- {{ p.title }} (Application {{ p.number }})
+{% endfor %}
+## Hackathons and awards
+
+{% for a in site.data.awards %}- {{ a.title | replace: "&amp;", "&" | strip_html }}: {{ a.result }}{% if a.scope %} ({{ a.scope }}){% endif %}{% if a.note %}. {{ a.note | strip_html }}{% endif %}{% if a.url %} {{ a.url }}{% endif %}
+{% endfor %}
+## Press
+
+{% for item in site.data.press %}- {{ item.name }}: {{ item.url }}
+{% endfor %}
+## Writing
+
+{% for post in site.posts %}- [{{ post.title }}]({{ site.url }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if post.description %}: {{ post.description }}{% endif %}
+{% endfor %}

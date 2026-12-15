@@ -1,0 +1,22 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ site.url | append: "/" | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.author | jsonify }},
+    "url": {{ site.url | append: "/" | jsonify }},
+    "image": {{ site.url | append: "/images/surya.jpg" | jsonify }},
+    "email": {{ site.email | prepend: "mailto:" | jsonify }},
+    "jobTitle": "Founder & CEO",
+    "description": {{ site.data.profile.intro[0] | strip_html | normalize_whitespace | jsonify }},
+    "worksFor": { "@type": "Organization", "name": "FinLead AI", "url": "https://finlead.ai" },
+    "homeLocation": { "@type": "Place", "name": "Bengaluru, India" },
+    "alumniOf": [{% for e in site.data.education %}{ "@type": "CollegeOrUniversity", "name": {{ e.school | jsonify }}, "url": {{ e.url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+    "knowsAbout": ["Insurance", "Insurance operations", "AI agents", "Commission management", "Reinsurance", "Robotics", "Hardware"],
+    "award": [{% for a in site.data.awards %}{{ a.title | replace: "&amp;", "&" | strip_html | append: " (" | append: a.result | append: ")" | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+    "sameAs": [{{ site.linkedin_url | jsonify }}, "https://github.com/Insuryance", "https://medium.com/@insuryance"]
+  }
+}
+</script>

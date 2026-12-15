@@ -8,7 +8,8 @@
   logo: /images/logos/finlead.webp
   logo_wide: true
   lines:
-    - Foundational models × insurance = autonomy.
+    - Foundational models × insurance = Autonomy.
+    - ""
     - Backed by Entrepreneurs First (Reid Hoffman, Demis Hassabis), Transpose (investor in Groq, SpaceX) and Plug and Play (investor in PayPal), among others.
 
 - title: Entrepreneurs First
@@ -17,8 +18,6 @@
   period: Oct 2025 – Dec 2025
   location: San Francisco Bay Area
   logo: /images/logos/ef.webp
-  lines:
-    - Insurance and health insurance.
 
 - title: GreenbirdInsure Consultants
   role: Consultant
@@ -41,6 +40,9 @@
     - PhonePe became India's largest digital insurance broker.
     - 15% share of India's digital four-wheeler insurance market.
     - Over 65% growth in digital two-wheeler insurance.
+  links:
+    - name: "PhonePe press: over 65% growth for two-wheeler digital insurance in India"
+      url: https://www.phonepe.com/press/phonepe-drives-over-65-growth-for-two-wheeler-digital-insurance-in-india/
 
 - title: Bhabha Atomic Research Centre (BARC)
   url: https://www.barc.gov.in
@@ -83,7 +85,7 @@
   location: Remote
   logo: /images/logos/iitjodhpur.webp
   bullets:
-    - Multibody dynamics of bionic products. Built complex solvers from scratch.
+    - Multibody dynamics of bionic arms and hexapod robots. Built complex solvers from scratch.
     - Won the most innovative solution award of the internship.
 
 - title: Automotive Research Association of India (ARAI)
