@@ -30,6 +30,5 @@ I was getting bored and when I get bored - I tweak in projects not from my space
 
 The rationale is to market the logo of the companies via QR code. 
 Scan the logo and get on their website.
-<https://github.com/Insuryance/QRMarketing>
 
 That's pretty much it.
