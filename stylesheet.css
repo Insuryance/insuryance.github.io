@@ -130,3 +130,11 @@ table.rows td.row-body .work-bullets { margin-top: 6px; }
 .readers { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px 0; }
 .readers .btn { text-decoration: none; }
 .hint a, .footer a { font-size: inherit; }
+
+/* QR / image gallery in posts */
+.qr-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.qr-gallery figure { margin: 0; padding: 14px; border: 1px solid #eee; border-radius: 8px; background: #fff; text-align: center; }
+.qr-gallery figure.wide { grid-column: 1 / -1; }
+.qr-gallery img { display: block; width: 100%; height: auto; max-height: none; margin: 0 auto; border-radius: 0; }
+.qr-gallery figcaption { margin-top: 8px; font-size: 13px; color: #888; }
+@media (max-width: 600px) { .qr-gallery { grid-template-columns: 1fr; } }

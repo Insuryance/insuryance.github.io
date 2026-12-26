@@ -31,4 +31,14 @@ I was getting bored and when I get bored - I tweak in projects not from my space
 The rationale is to market the logo of the companies via QR code. 
 Scan the logo and get on their website.
 
+## A few early ones
+
+Point your phone camera at any of these. Each one is the brand's logo, and each one opens the brand's website.
+
+<div class="qr-gallery">
+  <figure><img src="/images/qr/phonepe-qr.webp" alt="PhonePe logo built as a working QR code that opens phonepe.com" loading="lazy"><figcaption>PhonePe</figcaption></figure>
+  <figure><img src="/images/qr/dominos-qr.webp" alt="Domino's logo built as a working QR code that opens dominos.co.in" loading="lazy"><figcaption>Domino's</figcaption></figure>
+  <figure class="wide"><img src="/images/qr/paytm-qr.webp" alt="Paytm wordmark built as a working QR code that opens paytm.com" loading="lazy"><figcaption>Paytm</figcaption></figure>
+</div>
+
 That's pretty much it.
