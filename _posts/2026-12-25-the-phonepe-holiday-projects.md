@@ -3,13 +3,16 @@ title: "The PhonePe Holiday Projects?"
 description: "Holiday Project Ft My PhonePe Days."
 tags: ["PhonePe", "Marketing", "QR", "MarketingQR"]
 ---
-Circa 2024. 
-[alt](/images/Laptop.jpg)
+Circa 2024.
+
+![My desk at PhonePe: a MacBook and an external monitor](/images/Laptop.jpg)
+
 It's been some time now but my first and last company was PhonePe - primarily the Insurance vertical as an early member. 
 
 I used to be a guy to poke my nose into everything - that's not because of my past habits of wanting to learn everything - it's because of my role - Category Management. 
-Majority of the folks in my team were either going for an MBA or were already an MBA. 
-[alt](/images/PhonePe.jpg)
+Majority of the folks in my team were either going for an MBA or were already an MBA.
+
+![The PhonePe office entrance decorated with balloons for 2024](/images/PhonePe.jpg)
 
 Insurance was something I had zero clue about. No idea at all. Forget about Insurance, not even Finance and PhonePe took a bet on me. 
 I loved every aspect of it. My mentor, my senior manager and the Category Lead Aditi was my soul guidance to understand the Insurance fiasco. 
@@ -23,10 +26,10 @@ I coded something back in the day that could turn a circular logo into a QR code
 So we dropped off this idea. 
 
 Fast forward to 2026.
-I was getting bored and when I get bored - I tweak in projects not from my space (hardware or insurance) and that's where I thought of making this repo - https://github.com/Insuryance/QRMarketing 
+I was getting bored and when I get bored - I tweak in projects not from my space (hardware or insurance) and that's where I thought of making this repo - <https://github.com/Insuryance/QRMarketing> 
 
 The rationale is to market the logo of the companies via QR code. 
 Scan the logo and get on their website.
-https://github.com/Insuryance/QRMarketing
+<https://github.com/Insuryance/QRMarketing>
 
 That's pretty much it.

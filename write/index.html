@@ -137,8 +137,13 @@ robots: noindex, nofollow
     fm.push("---", "");
     return {
       filename: ($("date").value || today()) + "-" + slugify(title) + ".md",
-      content: fm.join("\n") + $("body").value.replace(/\s+$/, "") + "\n"
+      content: fm.join("\n") + fixImages($("body").value).replace(/\s+$/, "") + "\n"
     };
+  }
+
+  // [alt](/images/x.jpg) is a link; ![alt](/images/x.jpg) is a picture. Add the "!" if it was forgotten.
+  function fixImages(md) {
+    return md.replace(/(^|[^!])\[([^\]]*)\]\(([^)\s]+\.(?:jpe?g|png|gif|webp|svg|avif))\)/gim, "$1\n\n![$2]($3)\n\n").replace(/\n{3,}/g, "\n\n");
   }
 
   function status(msg) { $("status").textContent = msg; }
