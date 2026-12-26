@@ -22,7 +22,7 @@ This file is a plain-text profile of {{ site.author }} for AI agents and LLMs. I
 - LinkedIn: {{ site.linkedin_url }}
 - GitHub: https://github.com/Insuryance
 - Medium: https://medium.com/@insuryance
-- Blog: {{ site.url }}/blog/ (RSS: {{ site.url }}/feed.xml)
+- Blog: {{ site.url }}/blog/ (Atom feed: {{ site.url }}/feed.xml, JSON Feed: {{ site.url }}/feed.json)
 
 ## Work
 

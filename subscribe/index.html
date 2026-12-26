@@ -1,0 +1,56 @@
+---
+layout: default
+title: Subscribe
+description: Get new posts from Suryansham Tiwari in your feed reader.
+---
+{%- assign feed_url = site.url | append: '/feed.xml' -%}
+<table class="block"><tbody>
+  <tr>
+    <td style="padding:20px;width:100%;vertical-align:middle">
+      <p class="name" style="padding-top:0">Subscribe</p>
+      <p>
+        New posts arrive in your feed reader the moment they're published. No sign-up, no emails, no tracking.
+        Pick your reader below, or copy the feed link into any app that supports RSS.
+      </p>
+
+      <div class="feed-box">
+        <code id="feed-url">{{ feed_url }}</code>
+        <button class="btn" id="copy-feed" type="button">Copy link</button>
+      </div>
+      <p class="hint" id="copy-status" aria-live="polite"></p>
+
+      <p class="readers">
+        <a class="btn secondary" href="https://feedly.com/i/subscription/feed/{{ feed_url | uri_escape }}">Feedly</a>
+        <a class="btn secondary" href="https://www.inoreader.com/?add_feed={{ feed_url | uri_escape }}">Inoreader</a>
+        <a class="btn secondary" href="https://newsblur.com/?url={{ feed_url | uri_escape }}">NewsBlur</a>
+        <a class="btn secondary" href="{{ feed_url | replace: 'https://', 'feed://' }}">Mac &amp; iPhone apps</a>
+      </p>
+      <p class="hint">
+        "Mac &amp; iPhone apps" opens your default reader, such as NetNewsWire or Reeder. New to RSS?
+        <a href="https://netnewswire.com">NetNewsWire</a> is free and simple.
+      </p>
+
+      <h2 style="margin-top:28px">Latest posts</h2>
+      <ul class="post-list">
+        {%- for post in site.posts limit:10 %}
+        <li>
+          <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+          <a href="{{ post.url | relative_url }}"><span class="papertitle">{{ post.title }}</span></a>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="hint">For apps and developers: <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a> &nbsp;/&nbsp; <a href="{{ '/feed.json' | relative_url }}">JSON Feed</a></p>
+    </td>
+  </tr>
+</tbody></table>
+<script>
+  (function () {
+    var btn = document.getElementById("copy-feed"), status = document.getElementById("copy-status");
+    var url = document.getElementById("feed-url").textContent;
+    btn.addEventListener("click", function () {
+      function done() { btn.textContent = "Copied"; status.textContent = "Paste it into your reader's \"Add feed\" box."; setTimeout(function () { btn.textContent = "Copy link"; }, 2000); }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { status.textContent = "Select the link above and copy it."; });
+      else status.textContent = "Select the link above and copy it.";
+    });
+  })();
+</script>

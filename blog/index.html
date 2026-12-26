@@ -6,7 +6,7 @@ title: Blog
   <tr>
     <td style="padding:20px;width:100%;vertical-align:middle">
       <p class="name" style="padding-top:0">Blog</p>
-      <p class="muted">Notes on insurance, AI agents, hardware and building companies. Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+      <p class="muted">Notes on insurance, AI agents, hardware and building companies. <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a> to get new posts in your feed reader.</p>
       {%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
       {%- for year in by_year %}
       <h2 style="margin-top:24px">{{ year.name }}</h2>
