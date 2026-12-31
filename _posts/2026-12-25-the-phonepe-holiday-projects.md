@@ -1,6 +1,6 @@
 ---
-title: "The PhonePe Holiday Projects?"
-description: "Holiday Project Ft My PhonePe Days."
+title: "the phonepe holiday projects?"
+description: "holiday project ft my phonePe days."
 tags: ["PhonePe", "Marketing", "QR", "MarketingQR"]
 ---
 Circa 2024.
