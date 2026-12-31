@@ -9,7 +9,7 @@ I for ICP which is the ideal customer profile.
 V for Value to the customer.
 And D for Decision Making Process. That's it. That's all it takes to run a GTM. 
 
-<figure class="post-figure tall"><img src="/images/gtm/moscone-center-sf.jpg" alt="San Francisco sign outside the Moscone Center" loading="lazy"><figcaption>Moscone Center, San Francisco</figcaption></figure>
+<figure class="post-figure tall"><img src="/images/gtm/moscone-center-sf.jpg" alt="San Francisco sign outside the Moscone Center" loading="lazy"><figcaption>A random stroll in San Francisco while thinking about GTM</figcaption></figure>
 
 When I started my early journey as a founder, I felt that I was running a GTM as well. Was it a function of I,V,D ? Yes But Not Yes. 
 Founder Led GTM is a mix of product marketing, product management and sales. The product is usually at a flux/early stage at this point of time. There's hardly any value on the table and the decision-making process for any enterprise looks more lengthier than ever. The fundamental fact that B2B sales in India take some time and if it's the first client/market player you're serving too, it's going to take a lot more than that.
@@ -22,7 +22,7 @@ These are the folks that bet on you like a VC. High risk high reward, Aditya Bir
 These are Technology leaders, betting on emerging technologies is where they're eager to share their thoughts on. They are disruptors as well. Founders within an org. 
 Identifying them itself is a win for any firm. 
 
-<figure class="post-figure"><img src="/images/gtm/conference.jpg" alt="Selfie with insurance industry folks on a conference expo floor" loading="lazy"><figcaption>On the conference floor, meeting insurance folks</figcaption></figure>
+<figure class="post-figure"><img src="/images/gtm/conference.jpg" alt="Selfie with insurance industry folks on a conference expo floor" loading="lazy"><figcaption>A bunch of MGAs, Carriers and friends Circa 2026</figcaption></figure>
 
 For early stage firms - following BANT GTM is usually something that I've felt is good. 
 Just have these metrics cleared at your end - Budget, Authority, Need and Timing. 
