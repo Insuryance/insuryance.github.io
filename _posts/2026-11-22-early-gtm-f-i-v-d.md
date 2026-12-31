@@ -27,3 +27,11 @@ That's it. That's all it takes for the first few folks.
 
 Before all of this, comes the vision of the founder. What is the vision on which the early disruptors will be betting on? Is it differentiating? For example in my case. I worked on the research aspect to actually craft something unique, something that can provide real value that others cannot provide without using my product. 
 The vision is where everything sits. The founder's vision drives the GTM, makes the monopoly and disrupts the space.
+
+## From the road
+
+<div class="photo-gallery">
+  <figure class="wide"><img src="/images/gtm/conference.jpg" alt="Selfie with insurance industry folks on a conference expo floor" loading="lazy"><figcaption>On the conference floor, meeting insurance folks</figcaption></figure>
+  <figure><img src="/images/gtm/aon-center-chicago.jpg" alt="The Aon Center sign in front of downtown Chicago towers" loading="lazy"><figcaption>Aon Center, Chicago</figcaption></figure>
+  <figure><img src="/images/gtm/moscone-center-sf.jpg" alt="San Francisco sign outside the Moscone Center" loading="lazy"><figcaption>Moscone Center, San Francisco</figcaption></figure>
+</div>

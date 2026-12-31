@@ -138,3 +138,12 @@ table.rows td.row-body .work-bullets { margin-top: 6px; }
 .qr-gallery img { display: block; width: 100%; height: auto; max-height: none; margin: 0 auto; border-radius: 0; }
 .qr-gallery figcaption { margin-top: 8px; font-size: 13px; color: #888; }
 @media (max-width: 600px) { .qr-gallery { grid-template-columns: 1fr; } }
+
+/* Photo gallery in posts */
+.photo-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.photo-gallery figure { margin: 0; }
+.photo-gallery figure.wide { grid-column: 1 / -1; }
+.photo-gallery img { display: block; width: 100%; height: auto; max-height: none; margin: 0; border-radius: 8px; }
+.photo-gallery figure:not(.wide) img { aspect-ratio: 3 / 4; object-fit: cover; }
+.photo-gallery figcaption { margin-top: 6px; font-size: 13px; color: #888; text-align: center; }
+@media (max-width: 600px) { .photo-gallery { grid-template-columns: 1fr; } }
